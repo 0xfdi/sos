@@ -1309,6 +1309,18 @@ svg {
   font-size: 11px;
 }
 
+.footer-contact a {
+  color: inherit;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.25);
+  transition: border-color 180ms ease, color 180ms ease;
+}
+
+.footer-contact a:hover,
+.footer-contact a:focus-visible {
+  border-color: var(--accent-light);
+  color: var(--white);
+}
+
 .footer-domain {
   display: flex;
   flex-direction: column;
