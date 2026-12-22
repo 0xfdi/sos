@@ -1318,6 +1318,11 @@ svg {
   line-height: 1.8;
 }
 
+.footer-contact {
+  color: rgba(255, 254, 249, 0.68);
+  font-size: 11px;
+}
+
 .footer-domain {
   display: flex;
   flex-direction: column;
