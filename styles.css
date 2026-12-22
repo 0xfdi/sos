@@ -591,6 +591,11 @@ svg {
   background: var(--paper-bright);
 }
 
+.perspective .section-intro h2 {
+  font-size: clamp(30px, 3.1vw, 44px);
+  line-height: 1.16;
+}
+
 .scaling-comparison {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
