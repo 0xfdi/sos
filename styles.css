@@ -567,8 +567,7 @@ svg {
 }
 
 .section-intro h2,
-.map-intro h2,
-.principles-intro h2 {
+.map-intro h2 {
   max-width: 800px;
   font-size: clamp(40px, 4.3vw, 62px);
   letter-spacing: -0.055em;
@@ -1177,52 +1176,6 @@ svg {
   line-height: 1.6;
 }
 
-/* Principles */
-
-.principles {
-  background: var(--paper-bright);
-}
-
-.principle-grid {
-  padding: 0;
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  border-top: 1px solid var(--line-strong);
-  border-left: 1px solid var(--line);
-  list-style: none;
-}
-
-.principle-grid li {
-  min-width: 0;
-  min-height: 255px;
-  padding: 28px 28px 30px;
-  border-right: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
-}
-
-.principle-grid li > span {
-  display: block;
-  margin-bottom: 30px;
-  color: var(--accent);
-  font-family: var(--font-mono);
-  font-size: 9px;
-}
-
-.principle-grid h3 {
-  max-width: 270px;
-  font-size: 21px;
-  letter-spacing: -0.035em;
-  line-height: 1.25;
-}
-
-.principle-grid p {
-  max-width: 310px;
-  margin-top: 16px;
-  color: var(--muted);
-  font-size: 13px;
-  line-height: 1.75;
-}
-
 /* Closing question */
 
 .ultimate-question {
@@ -1479,10 +1432,6 @@ svg {
     padding-inline: 30px;
   }
 
-  .principle-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
   .question-footer {
     align-items: flex-start;
     flex-direction: column;
@@ -1671,8 +1620,7 @@ svg {
   }
 
   .section-intro h2,
-  .map-intro h2,
-  .principles-intro h2 {
+  .map-intro h2 {
     font-size: 38px;
   }
 
@@ -1755,24 +1703,6 @@ svg {
 
   .domain-card h3 {
     font-size: 32px;
-  }
-
-  .principle-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .principle-grid li {
-    min-height: 0;
-    padding: 26px 24px 29px;
-  }
-
-  .principle-grid li > span {
-    margin-bottom: 20px;
-  }
-
-  .principle-grid h3,
-  .principle-grid p {
-    max-width: none;
   }
 
   .question-inner h2 {
