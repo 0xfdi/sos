@@ -885,6 +885,27 @@ svg {
   line-height: 1.8;
 }
 
+.map-intro > p.map-definition {
+  margin-top: 22px;
+  padding-left: 16px;
+  border-left: 2px solid var(--accent);
+  color: var(--ink-soft);
+  font-family: var(--font-serif);
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.map-definition strong {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: 8px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
 .map-note {
   margin-top: 42px;
   padding-top: 23px;
