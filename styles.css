@@ -1176,6 +1176,13 @@ svg {
   line-height: 1.6;
 }
 
+.domain-footnote {
+  margin-top: 22px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
 /* Closing question */
 
 .ultimate-question {
