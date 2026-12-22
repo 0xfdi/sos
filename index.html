@@ -1,0 +1,467 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Second Order Scaling (SOS) is a research program for understanding and building computational systems that scale in capability without losing coherence.">
+    <meta name="theme-color" content="#f3f0e8">
+    <meta property="og:title" content="Second Order Scaling — SOS">
+    <meta property="og:description" content="Scale in capability without losing coherence.">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="SoftDynamics">
+    <meta property="og:url" content="https://softdynamics.ai/sos/">
+    <link rel="canonical" href="https://softdynamics.ai/sos/">
+    <title>Second Order Scaling — SOS</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body id="top">
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="#top" aria-label="Second Order Scaling home">
+          <svg class="brand-symbol" viewBox="0 0 36 36" aria-hidden="true" focusable="false">
+            <circle cx="8" cy="8" r="3.5"></circle>
+            <circle cx="28" cy="8" r="3.5"></circle>
+            <circle cx="18" cy="18" r="4.5"></circle>
+            <circle cx="8" cy="28" r="3.5"></circle>
+            <circle cx="28" cy="28" r="3.5"></circle>
+            <path d="M10.5 10.5 15 15M25.5 10.5 21 15M10.5 25.5 15 21M25.5 25.5 21 21"></path>
+          </svg>
+          <span class="brand-sos">SOS</span>
+          <span class="brand-name">Second Order Scaling</span>
+        </a>
+        <nav class="site-nav" aria-label="Primary navigation">
+          <a href="#perspective">Perspective</a>
+          <a href="#research-map">Research map</a>
+          <a href="#domains">Domains</a>
+          <a href="#principles">Principles</a>
+        </nav>
+        <span class="header-domain"><strong>SoftDynamics</strong><small>softdynamics.ai</small></span>
+      </div>
+    </header>
+
+    <main id="main" tabindex="-1">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-grid page-shell">
+          <div class="hero-copy">
+            <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span>SoftDynamics / Independent research program</p>
+            <h1 id="hero-title" class="hero-title">
+              <span>Second Order</span>
+              <span class="hero-title-accent">Scaling<span class="title-stop">.</span></span>
+            </h1>
+            <p class="hero-summary">Understanding and building computational systems that scale in capability without losing coherence.</p>
+            <div class="hero-actions">
+              <a class="primary-link" href="#research-map">Explore the research map <span aria-hidden="true">↘</span></a>
+              <a class="quiet-link" href="#perspective">Start with the idea <span aria-hidden="true">→</span></a>
+            </div>
+          </div>
+
+          <figure class="hero-figure" aria-labelledby="structure-caption">
+            <div class="figure-header">
+              <span>SOS / Structural view</span>
+              <span class="figure-status"><span aria-hidden="true"></span>Working model</span>
+            </div>
+            <div class="structure-canvas">
+              <svg viewBox="0 0 560 500" aria-hidden="true" focusable="false">
+                <g class="orbit-lines">
+                  <ellipse cx="282" cy="239" rx="208" ry="156" transform="rotate(-18 282 239)"></ellipse>
+                  <ellipse cx="282" cy="239" rx="151" ry="205" transform="rotate(42 282 239)"></ellipse>
+                </g>
+                <g class="network-lines">
+                  <path d="M90 134 217 89 374 119 466 222 370 307 411 408 238 413 93 335 90 134"></path>
+                  <path d="M90 134 207 246 217 89M207 246 374 119M207 246 370 307M207 246 93 335M207 246 238 413M370 307 466 222M370 307 411 408M93 335 238 413"></path>
+                  <path d="M217 89 370 307M90 134 370 307M207 246 466 222"></path>
+                </g>
+                <g class="network-nodes">
+                  <circle class="node node-small" cx="90" cy="134" r="10"></circle>
+                  <circle class="node" cx="217" cy="89" r="15"></circle>
+                  <circle class="node node-small" cx="374" cy="119" r="10"></circle>
+                  <circle class="node" cx="466" cy="222" r="16"></circle>
+                  <circle class="node node-small" cx="411" cy="408" r="11"></circle>
+                  <circle class="node" cx="238" cy="413" r="15"></circle>
+                  <circle class="node node-small" cx="93" cy="335" r="10"></circle>
+                  <circle class="node node-accent" cx="370" cy="307" r="18"></circle>
+                  <circle class="node-halo" cx="207" cy="246" r="49"></circle>
+                  <circle class="node node-core" cx="207" cy="246" r="25"></circle>
+                  <circle class="node-center" cx="207" cy="246" r="5"></circle>
+                </g>
+                <g class="axis-marks">
+                  <path d="M32 42h18M41 33v18M501 442h22M512 431v22"></path>
+                </g>
+              </svg>
+              <span class="canvas-label label-entities">Entities</span>
+              <span class="canvas-label label-relations">Relations</span>
+              <span class="canvas-label label-structure">Structure</span>
+            </div>
+            <figcaption id="structure-caption">
+              <span>Capability can multiply.</span>
+              <strong>Coherence must compound.</strong>
+            </figcaption>
+          </figure>
+        </div>
+        <div class="hero-foot page-shell">
+          <span>North Star / 00</span>
+          <p>Scale in capability without losing coherence.</p>
+          <span class="hero-foot-code">SOS — 2026</span>
+        </div>
+      </section>
+
+      <section class="perspective section-pad" id="perspective" aria-labelledby="perspective-title">
+        <div class="page-shell">
+          <header class="section-intro two-column-intro">
+            <div>
+              <p class="section-kicker">01 / Two orders of scaling</p>
+              <h2 id="perspective-title">More capacity does not mean more capability.</h2>
+            </div>
+            <div class="intro-copy">
+              <p>Computational systems are growing in capacity and heterogeneous specialization: larger models, more compute, more services, more agents, and increasingly complex tools and workflows.</p>
+              <p>But heterogeneous, specialized parts do not automatically compose into a capable whole. As entities multiply, their relations, dependencies, interactions, and constraints become a structural problem of their own.</p>
+            </div>
+          </header>
+
+          <div class="scaling-comparison">
+            <article class="scaling-card first-order">
+              <div class="scaling-card-top">
+                <span class="card-order">Order 01</span>
+                <span class="card-scope">Entities</span>
+              </div>
+              <h3>First-Order Scaling</h3>
+              <p class="scaling-lead">Scale the entities.</p>
+              <p class="scaling-copy">Expand what individual computational entities can do: more nodes, parameters, instances, agents, tools, and data sources.</p>
+              <ul class="entity-list" aria-label="First-order scaling examples">
+                <li>Compute</li>
+                <li>Parameters</li>
+                <li>Services</li>
+                <li>Agents</li>
+                <li>Tools</li>
+              </ul>
+              <svg class="scaling-diagram" viewBox="0 0 260 84" aria-hidden="true" focusable="false">
+                <circle cx="24" cy="42" r="12"></circle>
+                <circle cx="70" cy="42" r="18"></circle>
+                <circle cx="128" cy="42" r="26" class="diagram-accent"></circle>
+                <circle cx="188" cy="42" r="18"></circle>
+                <circle cx="236" cy="42" r="12"></circle>
+              </svg>
+            </article>
+
+            <article class="scaling-card second-order">
+              <div class="scaling-card-top">
+                <span class="card-order">Order 02</span>
+                <span class="card-scope">Structures</span>
+              </div>
+              <h3>Second-Order Scaling</h3>
+              <p class="scaling-lead">Scale the structures.</p>
+              <p class="scaling-copy">Expand our ability to understand, derive, compose, transform, verify, and evolve the computational structures that connect those entities.</p>
+              <ul class="entity-list" aria-label="Second-order scaling concerns">
+                <li>Relations</li>
+                <li>Composition</li>
+                <li>Constraints</li>
+                <li>Semantics</li>
+                <li>Evolution</li>
+              </ul>
+              <svg class="scaling-diagram" viewBox="0 0 300 84" aria-hidden="true" focusable="false">
+                <line x1="30" y1="55" x2="86" y2="24"></line>
+                <line x1="30" y1="55" x2="150" y2="58"></line>
+                <line x1="86" y1="24" x2="150" y2="58"></line>
+                <line x1="86" y1="24" x2="214" y2="26"></line>
+                <line x1="150" y1="58" x2="214" y2="26"></line>
+                <line x1="150" y1="58" x2="278" y2="55"></line>
+                <line x1="214" y1="26" x2="278" y2="55"></line>
+                <circle cx="30" cy="55" r="10"></circle>
+                <circle cx="86" cy="24" r="13"></circle>
+                <circle cx="150" cy="58" r="15" class="diagram-accent"></circle>
+                <circle cx="214" cy="26" r="13"></circle>
+                <circle cx="278" cy="55" r="10"></circle>
+              </svg>
+            </article>
+          </div>
+
+          <p class="perspective-note"><span aria-hidden="true">↳</span> The goal is not simply more relations. It is to make relations and structures themselves available to description, analysis, derivation, transformation, and verification.</p>
+        </div>
+      </section>
+
+      <section class="walls section-pad section-dark" id="walls" aria-labelledby="walls-title">
+        <div class="page-shell">
+          <header class="section-intro two-column-intro">
+            <div>
+              <p class="section-kicker">02 / Two scaling walls</p>
+              <h2 id="walls-title">Two walls stand between more parts and a coherent whole.</h2>
+            </div>
+            <p class="intro-copy">As computational systems grow in capability and complexity, two fundamental costs increasingly constrain their ability to scale as coherent wholes.</p>
+          </header>
+
+          <div class="wall-grid">
+            <article class="wall-card exploration-card">
+              <div class="wall-card-head">
+                <span class="wall-number">01</span>
+              </div>
+              <h3>Exploration Wall</h3>
+              <p class="wall-question">The growing cost of discovering, understanding, and evaluating valuable computational structures.</p>
+              <p>As the space of possible architectures, execution paths, information interactions, and collaboration patterns expands, manual reasoning and local search become increasingly insufficient.</p>
+            </article>
+
+            <article class="wall-card coordination-card">
+              <div class="wall-card-head">
+                <span class="wall-number">02</span>
+              </div>
+              <h3>Coordination Wall</h3>
+              <p class="wall-question">The growing cost of maintaining coherence across interacting computational structures as they compose and evolve.</p>
+              <p>Locally valid components do not necessarily form a globally coherent system. Dependencies, shared state, semantic assumptions, resource constraints, and changing lifecycles create conflicts across components and layers.</p>
+            </article>
+          </div>
+
+          <div class="interdependence">
+            <span class="interdependence-symbol" aria-hidden="true">⇄</span>
+            <div>
+              <h3>Exploration and Coordination are interdependent.</h3>
+              <p class="interdependence-summary">Exploration discovers better structures. Coordination makes them work together and remain coherent.</p>
+              <p>Exploration requires coordinated knowledge, experiments, and validation. Coordination requires exploration when existing structures cannot resolve conflicts or accommodate change. Together, they determine whether computational capability can scale without the cost of understanding and coordination overwhelming its benefits.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="research-map section-pad" id="research-map" aria-labelledby="map-title">
+        <div class="page-shell map-layout">
+          <header class="map-intro">
+            <p class="section-kicker">03 / The research map</p>
+            <h2 id="map-title">From coherent ambition to continuous evolution.</h2>
+            <p>Four connected layers organize the research program. They provide a reading order, not a one-way pipeline: observation can revise semantics, verification can trigger new derivation, and evolution can expose constraints we did not know we needed.</p>
+            <div class="map-note">
+              <span class="loop-symbol" aria-hidden="true">↻</span>
+              <p>A research network<br>with feedback.</p>
+            </div>
+          </header>
+
+          <div class="layer-stack">
+            <article class="map-layer layer-north-star">
+              <span class="layer-number">00</span>
+              <div class="layer-copy">
+                <p class="layer-type">North Star</p>
+                <h3>Second-Order Scaling</h3>
+                <p>Scale in capability without losing coherence.</p>
+              </div>
+              <span class="layer-mark" aria-hidden="true">✦</span>
+            </article>
+
+            <article class="map-layer">
+              <span class="layer-number">01</span>
+              <div class="layer-copy">
+                <p class="layer-type">Structure</p>
+                <h3>Structured Computation</h3>
+                <p>Make computational structures explicit and meaningful.</p>
+              </div>
+              <span class="layer-side">Specify / Recover / Observe</span>
+            </article>
+
+            <article class="map-layer">
+              <span class="layer-number">02</span>
+              <div class="layer-copy">
+                <p class="layer-type">Reasoning</p>
+                <h3>Computational Derivability</h3>
+                <p>Understand <b>·</b> Derive <b>·</b> Compose <b>·</b> Transform <b>·</b> Verify</p>
+              </div>
+              <span class="layer-side">Properties / Candidates / Proofs</span>
+            </article>
+
+            <article class="map-layer">
+              <span class="layer-number">03</span>
+              <div class="layer-copy">
+                <p class="layer-type">Feedback</p>
+                <h3>Continuous System Evolution</h3>
+                <p>Realize <b>·</b> Execute <b>·</b> Observe <b>·</b> Adapt <b>·</b> Evolve</p>
+              </div>
+              <span class="layer-side">Runtime / Change / Feedback</span>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="domains section-pad" id="domains" aria-labelledby="domains-title">
+        <div class="page-shell">
+          <header class="section-intro">
+            <p class="section-kicker">04 / Domains</p>
+            <h2 id="domains-title">Domains</h2>
+            <div class="intro-copy">
+              <p>Six domains connect the research program to concrete projects. Together, they trace a research evolution over the past two decades: from tools that help us understand and manipulate systems, to systems that embed control and coordination, to the semantics that make increasingly complex data, models, and interactions more explorable and coordinated, and toward systems that continuously change, evaluate, and improve themselves.</p>
+            </div>
+          </header>
+
+          <div class="domain-grid">
+            <article class="domain-card">
+              <div class="domain-head"><span>01</span>
+              <svg class="domain-glyph" viewBox="0 0 58 50" aria-hidden="true" focusable="false">
+                <line class="gl" x1="4" y1="13" x2="54" y2="13"></line>
+                <line class="gl" x1="4" y1="25" x2="54" y2="25"></line>
+                <line class="gl" x1="4" y1="37" x2="54" y2="37"></line>
+                <circle class="gn" cx="19" cy="13" r="4.5"></circle>
+                <circle class="ga" cx="38" cy="25" r="4.5"></circle>
+                <circle class="gn" cx="27" cy="37" r="4.5"></circle>
+              </svg>
+              </div>
+              <h3>Tools &amp; Engineering</h3>
+              <p class="domain-question">How can tools make systems observable, analyzable, and verifiable, enabling systematic exploration, understanding, and transformation of system behavior?</p>
+              <div class="domain-projects">
+                <span class="domain-projects-label">Representative Projects</span>
+                <p>R2 · MoDist</p>
+              </div>
+            </article>
+
+            <article class="domain-card">
+              <div class="domain-head"><span>02</span>
+              <svg class="domain-glyph" viewBox="0 0 58 50" aria-hidden="true" focusable="false">
+                <line class="gl" x1="12" y1="12" x2="46" y2="12"></line>
+                <line class="gl" x1="46" y1="12" x2="46" y2="38"></line>
+                <line class="gl" x1="46" y1="38" x2="12" y2="38"></line>
+                <line class="gl" x1="12" y1="38" x2="12" y2="12"></line>
+                <line class="gl" x1="12" y1="12" x2="46" y2="38"></line>
+                <rect class="gn" x="7" y="7" width="10" height="10"></rect>
+                <rect class="gn" x="41" y="7" width="10" height="10"></rect>
+                <rect class="gn" x="7" y="33" width="10" height="10"></rect>
+                <rect class="ga" x="41" y="33" width="10" height="10"></rect>
+              </svg>
+              </div>
+              <h3>Distributed Systems</h3>
+              <p class="domain-question">How can distributed execution, causality, state, and lifecycle be structured to enable systematic composition, exploration, control, and recovery while preserving coherent system behavior?</p>
+              <div class="domain-projects">
+                <span class="domain-projects-label">Representative Projects</span>
+                <p>rDSN · ARCoS</p>
+              </div>
+            </article>
+
+            <article class="domain-card">
+              <div class="domain-head"><span>03</span>
+              <svg class="domain-glyph" viewBox="0 0 58 50" aria-hidden="true" focusable="false">
+                <ellipse class="gl" cx="29" cy="12" rx="17" ry="6.5"></ellipse>
+                <path class="gl" d="M12 12v24c0 3.6 7.6 6.5 17 6.5s17-2.9 17-6.5V12"></path>
+                <path class="gla" d="M12 24c0 3.6 7.6 6.5 17 6.5s17-2.9 17-6.5"></path>
+              </svg>
+              </div>
+              <h3>Big Data</h3>
+              <p class="domain-question">How can the semantics and properties of data and computation be discovered and derived to explore better execution structures, optimize computation, and support system evolution?</p>
+              <div class="domain-projects">
+                <span class="domain-projects-label">Representative Projects</span>
+                <p>SUDO · YoDA</p>
+              </div>
+            </article>
+
+            <article class="domain-card">
+              <div class="domain-head"><span>04</span>
+              <svg class="domain-glyph" viewBox="0 0 58 50" aria-hidden="true" focusable="false">
+                <g class="gls">
+                  <line x1="9" y1="15" x2="29" y2="9"></line>
+                  <line x1="9" y1="15" x2="29" y2="25"></line>
+                  <line x1="9" y1="15" x2="29" y2="41"></line>
+                  <line x1="9" y1="35" x2="29" y2="9"></line>
+                  <line x1="9" y1="35" x2="29" y2="25"></line>
+                  <line x1="9" y1="35" x2="29" y2="41"></line>
+                  <line x1="29" y1="9" x2="49" y2="15"></line>
+                  <line x1="29" y1="9" x2="49" y2="35"></line>
+                  <line x1="29" y1="25" x2="49" y2="15"></line>
+                  <line x1="29" y1="25" x2="49" y2="35"></line>
+                  <line x1="29" y1="41" x2="49" y2="15"></line>
+                  <line x1="29" y1="41" x2="49" y2="35"></line>
+                </g>
+                <circle class="gn" cx="9" cy="15" r="3.8"></circle>
+                <circle class="gn" cx="9" cy="35" r="3.8"></circle>
+                <circle class="gn" cx="29" cy="9" r="3.8"></circle>
+                <circle class="ga" cx="29" cy="25" r="4.2"></circle>
+                <circle class="gn" cx="29" cy="41" r="3.8"></circle>
+                <circle class="gn" cx="49" cy="15" r="3.8"></circle>
+                <circle class="gn" cx="49" cy="35" r="3.8"></circle>
+              </svg>
+              </div>
+              <h3>Model Architectures</h3>
+              <p class="domain-question">How can we explore and construct better model architectures by making knowledge representation, computation, and information interaction more explicit, structured, composable, and performant?</p>
+              <div class="domain-projects">
+                <span class="domain-projects-label">Representative Projects</span>
+                <p>GCA · DyKRFormer</p>
+              </div>
+            </article>
+
+            <article class="domain-card">
+              <div class="domain-head"><span>05</span>
+              <svg class="domain-glyph" viewBox="0 0 58 50" aria-hidden="true" focusable="false">
+                <line class="gl" x1="29" y1="13" x2="13" y2="38"></line>
+                <line class="gl" x1="29" y1="13" x2="45" y2="38"></line>
+                <line class="gl" x1="13" y1="38" x2="45" y2="38"></line>
+                <circle class="ga" cx="29" cy="13" r="6.5"></circle>
+                <circle class="gn" cx="13" cy="38" r="6.5"></circle>
+                <circle class="gn" cx="45" cy="38" r="6.5"></circle>
+              </svg>
+              </div>
+              <h3>Agent Systems</h3>
+              <p class="domain-question">How can autonomous agents discover, form, and evolve effective collaboration structures while coordinating their actions, information, and shared objectives under incomplete information and changing topology?</p>
+              <div class="domain-projects">
+                <span class="domain-projects-label">Representative Projects</span>
+                <p>Avernet</p>
+              </div>
+            </article>
+
+            <article class="domain-card">
+              <div class="domain-head"><span>06</span>
+              <svg class="domain-glyph" viewBox="0 0 58 50" aria-hidden="true" focusable="false">
+                <path class="gl" d="M34.1 10.9A15 15 0 1 1 23.9 10.9"></path>
+                <polygon class="ga" points="28.6,9.2 24.8,14.8 22,7.3"></polygon>
+                <circle class="ga" cx="29" cy="25" r="4"></circle>
+              </svg>
+              </div>
+              <h3>Evolutionary Systems</h3>
+              <p class="domain-question">How can systems continuously explore, evaluate, and derive improvements to computational structures while making changes traceable, verifiable, and coherent over time?</p>
+              <div class="domain-projects">
+                <span class="domain-projects-label">Representative Projects</span>
+                <p>LOOM · Research Engine (RSI)</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="principles section-pad" id="principles" aria-labelledby="principles-title">
+        <div class="page-shell">
+          <header class="section-intro principles-intro two-column-intro">
+            <div>
+              <p class="section-kicker">05 / Research philosophy</p>
+              <h2 id="principles-title">Principles for scaling structure.</h2>
+            </div>
+            <p class="intro-copy">Not a prescribed architecture. A set of criteria for judging whether an abstraction or mechanism genuinely helps computation scale without losing coherence.</p>
+          </header>
+
+          <ol class="principle-grid">
+            <li><span>01</span><h3>Structure over Accidental Complexity</h3><p>Make important relations and constraints explicit rather than relying on hidden conventions and local experience.</p></li>
+            <li><span>02</span><h3>Semantics over Representation</h3><p>A representation matters only when it carries enough meaning to support sound reasoning and transformation.</p></li>
+            <li><span>03</span><h3>Derivation over Enumeration</h3><p>Where possible, derive structures from semantics and constraints instead of enumerating manual rules and candidates.</p></li>
+            <li><span>04</span><h3>Composition over Isolation</h3><p>Study how local structures become a larger whole while preserving the properties that matter globally.</p></li>
+            <li><span>05</span><h3>Verification over Assumption</h3><p>Distinguish proof, static inference, runtime checks, and empirical observation. Generation is not validity.</p></li>
+            <li><span>06</span><h3>Evolution over Static Optimization</h3><p>Optimize not only for a better structure now, but for correctness and coherence through continuing change.</p></li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="ultimate-question" id="question" aria-labelledby="question-title">
+        <div class="page-shell question-inner">
+          <p class="section-kicker">The ultimate question</p>
+          <h2 id="question-title">Can computational systems scale not only in what they can do, but also in our ability to understand, derive, coordinate, and evolve how they do it?</h2>
+          <div class="question-footer">
+            <p>Build systems that scale in capability <em>without losing coherence.</em></p>
+            <a class="question-link" href="#top">Return to the beginning <span aria-hidden="true">↑</span></a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="page-shell footer-grid">
+        <a class="footer-brand" href="#top" aria-label="Second Order Scaling home">SOS<span>Second Order Scaling</span></a>
+        <p>Second Order Scaling is a SoftDynamics research program.</p>
+        <div class="footer-domain"><span>softdynamics.ai</span><small>Independent publication · 2026</small></div>
+        <aside class="footer-provenance" aria-label="Independent research and intellectual property notice">
+          <strong>Independent research &amp; provenance</strong>
+          <p>SOS is an independent research program developed outside formal job responsibilities. It brings together personal explorations, side projects, retrospective institutional research, and large-scale deployed production systems. Institutional research and production systems are included only when the underlying material is public or approved for public disclosure. Rights in institutional research, production systems, source materials, and trademarks remain with their respective owners; inclusion does not imply affiliation or endorsement.</p>
+        </aside>
+      </div>
+    </footer>
+  </body>
+</html>
