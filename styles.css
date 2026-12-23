@@ -1209,6 +1209,20 @@ svg {
   line-height: 1.7;
 }
 
+/* Bridge */
+
+.bridge {
+  padding-block: 96px;
+  border-top: 1px solid var(--line);
+  background: var(--paper-bright);
+}
+
+@media (max-width: 480px) {
+  .bridge {
+    padding-block: 78px;
+  }
+}
+
 /* Closing question */
 
 .ultimate-question {
