@@ -1,0 +1,381 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="rDSN is a task microkernel for building, understanding, and operating robust distributed systems.">
+    <meta name="theme-color" content="#f3f0e8">
+    <meta property="og:title" content="rDSN — Second Order Scaling">
+    <meta property="og:description" content="A task microkernel for building, understanding, and operating robust distributed systems.">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="SoftDynamics">
+    <meta property="og:url" content="https://softdynamics.ai/sos/projects/rdsn/">
+    <link rel="canonical" href="https://softdynamics.ai/sos/projects/rdsn/">
+    <title>rDSN — Second Order Scaling</title>
+    <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="../../styles.css">
+  </head>
+  <body id="top">
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="../../" aria-label="Second Order Scaling home">
+          <svg class="brand-symbol" viewBox="0 0 36 36" aria-hidden="true" focusable="false">
+            <circle cx="8" cy="8" r="3.5"></circle>
+            <circle cx="28" cy="8" r="3.5"></circle>
+            <circle cx="18" cy="18" r="4.5"></circle>
+            <circle cx="8" cy="28" r="3.5"></circle>
+            <circle cx="28" cy="28" r="3.5"></circle>
+            <path d="M10.5 10.5 15 15M25.5 10.5 21 15M10.5 25.5 15 21M25.5 25.5 21 21"></path>
+          </svg>
+          <span class="brand-sos">SOS</span>
+          <span class="brand-name">Second Order Scaling</span>
+        </a>
+        <nav class="site-nav" aria-label="Primary navigation">
+          <a href="../../#perspective">Perspective</a>
+          <a href="../../#research-map">Research map</a>
+          <a href="../../#domains">Domains</a>
+        </nav>
+        <span class="header-domain"><strong>SoftDynamics</strong><small>softdynamics.ai</small></span>
+      </div>
+    </header>
+
+    <main id="main" tabindex="-1">
+      <section class="project-hero" aria-labelledby="project-title">
+        <div class="project-shell">
+          <p class="project-breadcrumb"><a href="../../">SOS</a> / <a href="../../#domains">Domains</a> / rDSN</p>
+          <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span>Robust Distributed System Nucleus</p>
+          <h1 id="project-title" class="project-title">rDSN</h1>
+          <p class="project-subtitle">A task microkernel for building, understanding, and operating robust distributed systems.</p>
+          <p class="project-domains">Distributed Systems · Tools &amp; Engineering</p>
+
+          <dl class="project-snapshot" aria-label="Project snapshot">
+            <div><dt>Type</dt><dd>Distributed Systems Framework</dd></div>
+            <div><dt>Origin</dt><dd>Microsoft Research Asia</dd></div>
+            <div><dt>Context</dt><dd>Institutional Research · Production Systems</dd></div>
+            <div><dt>Role</dt><dd>To be specified</dd></div>
+            <div><dt>Period</dt><dd>To be specified</dd></div>
+            <div><dt>Status</dt><dd>Open Source</dd></div>
+            <div><dt>License</dt><dd>MIT</dd></div>
+            <div><dt>Repository</dt><dd><a href="https://github.com/Microsoft/rDSN" rel="noopener noreferrer" target="_blank">Microsoft/rDSN ↗</a></dd></div>
+          </dl>
+        </div>
+      </section>
+
+      <div class="project-shell project-layout">
+        <aside class="project-toc" aria-label="On this page">
+          <p class="toc-label">On this page</p>
+          <ol>
+            <li><a href="#overview">Overview</a></li>
+            <li><a href="#problem">The problem</a></li>
+            <li><a href="#insight">Key insight</a></li>
+            <li><a href="#architecture">Architecture</a></li>
+            <li><a href="#tooling">First-class tooling</a></li>
+            <li><a href="#enables">What it enables</a></li>
+            <li><a href="#adoption">Deployment and adoption</a></li>
+            <li><a href="#contributions">Key contributions</a></li>
+            <li><a href="#context">Research context</a></li>
+            <li><a href="#resources">Publications and resources</a></li>
+            <li><a href="#provenance">Project provenance</a></li>
+          </ol>
+        </aside>
+
+        <article class="project-body">
+          <section id="overview" class="project-section">
+            <h2>Overview</h2>
+            <p>Distributed systems are difficult to make reliable not simply because their components are complex, but because their interactions are difficult to understand and control.</p>
+            <p>Applications, distributed frameworks, development tools, and runtime infrastructure each introduce their own assumptions about execution, dependencies, failures, and resources. When these mechanisms evolve independently, their interactions can produce unexpected behavior. A locally correct recovery mechanism, for example, may amplify a failure through resource contention elsewhere in the system.</p>
+            <p>rDSN (Robust Distributed System Nucleus) explores a different architectural approach: make these interactions explicit and provide a common foundation through which system components and tools can work together.</p>
+            <p>At its core, rDSN is a <strong>task-centric microkernel</strong>. Applications, distributed frameworks, tools, and local runtime providers interact through well-defined APIs and kernel-mediated execution mechanisms. This creates a common execution model in which dependencies and nondeterministic behaviors can be observed and manipulated.</p>
+            <p>The goal is not merely to provide reusable distributed-system components. It is to make distributed systems more understandable, testable, and controllable throughout their development and operation.</p>
+            <p>Originally developed at Microsoft Research Asia, rDSN was designed for practical cloud-service development and subsequently released as open source. Its architecture and components were used in production environments, including Microsoft and Xiaomi.</p>
+          </section>
+
+          <section id="problem" class="project-section">
+            <h2>The Problem: Distributed Systems as Black Boxes</h2>
+            <p>Over time, production distributed systems accumulate mechanisms for improving reliability:</p>
+            <ul>
+              <li>Replication and failover.</li>
+              <li>Failure detection and recovery.</li>
+              <li>Testing and debugging.</li>
+              <li>Logging, tracing, and monitoring.</li>
+              <li>Performance analysis and resource management.</li>
+            </ul>
+            <p>Each mechanism addresses a real engineering problem. Yet integrating them into a reliable system remains difficult.</p>
+            <p>The underlying problem is often not a lack of individual mechanisms, but the absence of explicit contracts governing how they interact.</p>
+
+            <h3>Implicit Dependencies</h3>
+            <p>Applications and frameworks rely on assumptions about message ordering, scheduling, resource availability, timing, and failure behavior. These assumptions are often implicit and distributed across components.</p>
+            <p>As a result, dependencies are difficult to identify completely, and changes in one component can introduce unexpected interference elsewhere.</p>
+
+            <h3>Local Decisions, Global Consequences</h3>
+            <p>A mechanism that is locally correct may undermine system-level reliability.</p>
+            <p>For example, automated failure recovery can amplify an initial failure when multiple replicas compete for shared resources or when failure detection interacts with scheduling delays.</p>
+            <p>Improving individual components is therefore insufficient. Reliability requires understanding how their decisions interact across the system.</p>
+
+            <h3>Tooling as an Afterthought</h3>
+            <p>Testing, debugging, and post-mortem analysis often depend on additional instrumentation introduced after the system has been built.</p>
+            <p>Such instrumentation is difficult to make complete, can introduce its own assumptions, and may become fragile as the system evolves.</p>
+            <p>Different tools also need to reconstruct and interpret execution behavior independently, making it difficult to combine testing, replay, fault injection, and diagnosis.</p>
+
+            <p class="project-callout">The central challenge was to make dependencies, nondeterminism, and interference explicit enough that both system components and engineering tools could reason about them through a common foundation.</p>
+          </section>
+
+          <section id="insight" class="project-section">
+            <h2>Key Insight: Make Execution Explicit</h2>
+            <p>rDSN approaches this problem by introducing a common execution abstraction and placing a microkernel at the boundary through which system interactions are mediated.</p>
+            <p>Rather than allowing applications, frameworks, tools, and local runtime libraries to interact through arbitrary dependencies, rDSN establishes explicit interfaces and a shared execution model.</p>
+
+            <figure class="project-figure project-figure--medium">
+              <img src="figures/arch.png" width="465" height="281" alt="Side-by-side architecture diagram contrasting common practice, where intrusive tools and direct dependencies cut across application layers, with rDSN, where applications, frameworks, local runtime service providers, and tools meet through Service API, Tool API, and a common service kernel." loading="lazy" decoding="async">
+              <figcaption>Common practice versus rDSN. In common practice, applications, frameworks, runtime libraries, and tools interact through direct and often intrusive dependencies. In rDSN, they meet through explicit Service API, Tool API, and service-kernel boundaries.<span class="figure-credit">Source: Microsoft/rDSN repository (MIT License).</span></figcaption>
+            </figure>
+
+            <p>This architecture has three important properties:</p>
+            <ol class="project-principles">
+              <li><strong>Explicit contracts</strong> — System interactions are expressed through defined APIs rather than hidden dependencies.</li>
+              <li><strong>Mediated execution</strong> — Nondeterministic operations and resource interactions pass through kernel-provided mechanisms.</li>
+              <li><strong>Native tooling support</strong> — Tools can observe and manipulate execution through the same interfaces used by the system itself.</li>
+            </ol>
+            <p>The task becomes the central unit through which execution, dependencies, and tool interactions are represented.</p>
+            <p>This provides a common foundation for both building distributed services and understanding their behavior.</p>
+          </section>
+
+          <section id="architecture" class="project-section">
+            <h2>Architecture</h2>
+            <p>rDSN organizes distributed-system development around a task microkernel and a set of independently developed components.</p>
+
+            <figure class="project-diagram" aria-labelledby="arch-caption">
+              <div class="arch-stack">
+                <div class="arch-box">Applications</div>
+                <div class="arch-arrow" aria-hidden="true">↓</div>
+                <div class="arch-box">Service API</div>
+                <div class="arch-arrow" aria-hidden="true">↓</div>
+                <div class="arch-box arch-kernel">
+                  <strong>Task Microkernel</strong>
+                  <span>Task execution model · Task queues · Thread pools · Explicit contracts</span>
+                </div>
+                <div class="arch-arrow" aria-hidden="true">↓</div>
+                <div class="arch-branches">
+                  <div class="arch-branch">
+                    <h3>Tool API</h3>
+                    <p>Join points<br>State extensions<br>Tools and toollets</p>
+                  </div>
+                  <div class="arch-branch">
+                    <h3>Component Providers</h3>
+                    <p>Network<br>Disk<br>Locks and queues</p>
+                  </div>
+                  <div class="arch-branch">
+                    <h3>Service Frameworks</h3>
+                    <p>Replication<br>Partitioning<br>Failover</p>
+                  </div>
+                </div>
+              </div>
+              <figcaption id="arch-caption">Tools enter execution through kernel join points rather than observing the system from outside. Component providers and service frameworks share the same mediated execution boundary.</figcaption>
+            </figure>
+
+            <h3>1. Task Microkernel</h3>
+            <p>The kernel provides the common execution foundation.</p>
+            <p>Its task-centric, event-driven execution model represents asynchronous operations as tasks and manages their execution through configurable task queues and thread pools.</p>
+            <p>The kernel exposes several categories of interfaces:</p>
+            <ul>
+              <li><strong>Service API:</strong> RPC, task execution, asynchronous I/O, synchronization, and environment-related operations.</li>
+              <li><strong>Tool API:</strong> Hooks and extensions through which tools can observe and manipulate execution.</li>
+              <li><strong>Component Providers:</strong> Pluggable implementations of networking, disk operations, task queues, locks, timers, logging, and other runtime resources.</li>
+            </ul>
+            <p>The key architectural constraint is that system interactions should pass through these explicit interfaces rather than bypassing the kernel through hidden dependencies.</p>
+
+            <h3>2. Service Frameworks</h3>
+            <p>Built on the task kernel, service frameworks turn individual application components into scalable and reliable distributed services.</p>
+            <p>The framework supports both stateless and stateful applications.</p>
+            <p>For stateless services, it provides capabilities such as:</p>
+            <ul>
+              <li>Request dispatch and failover.</li>
+              <li>Service membership and failure detection.</li>
+              <li>Load balancing and machine-pool management.</li>
+            </ul>
+            <p>For stateful services, it supports:</p>
+            <ul>
+              <li>Replication.</li>
+              <li>Partitioning.</li>
+              <li>State recovery.</li>
+              <li>Distributed service membership and failover.</li>
+            </ul>
+            <p>These capabilities allow applications to reuse common distributed-system mechanisms instead of implementing them independently.</p>
+
+            <figure class="project-figure project-figure--compact">
+              <img src="figures/rdsn-layer2.jpg" width="532" height="336" alt="Service model diagram showing application stacks spanning stateless and stateful services, with or without replication, and with or without partitioning." loading="lazy" decoding="async">
+              <figcaption>The rDSN service model: applications span stateless and stateful services, with or without replication and with or without partitioning.<span class="figure-credit">Source: Microsoft/rDSN repository (MIT License).</span></figcaption>
+            </figure>
+
+            <h3>3. Cross-Service Composition</h3>
+            <p>The original rDSN design also explored a higher-level layer for composing multiple services into end-to-end workflows.</p>
+            <p>The proposed Tron layer uses declarative service composition to express dependencies and control flow across services.</p>
+            <p>This provides a basis for reasoning about cross-service execution, parallelism, asynchronous updates, consistency, and latency optimization.</p>
+
+            <figure class="project-figure project-figure--compact">
+              <img src="figures/rdsn-layer3.jpg" width="400" height="371" alt="Diagram of declarative cross-service composition showing a workflow controller coordinating services S1 through S5, Service 2, and an asynchronous task queue." loading="lazy" decoding="async">
+              <figcaption>Declarative cross-service composition: a workflow controller coordinates service invocations and asynchronous updates through a task queue.<span class="figure-credit">Source: Microsoft/rDSN repository (MIT License).</span></figcaption>
+            </figure>
+
+            <p>This layer was presented as an ongoing direction in the original project introduction, rather than a completed capability of the initial framework.</p>
+          </section>
+
+          <section id="tooling" class="project-section">
+            <h2>First-Class Tooling</h2>
+            <p>A defining feature of rDSN is that tools are part of the architecture, not external utilities attached after implementation.</p>
+            <p>The Tool API provides a dedicated mechanism for observing and manipulating execution.</p>
+
+            <figure class="project-figure">
+              <img src="figures/rdsn-layer1.jpg" width="790" height="395" alt="Stacked rDSN architecture diagram showing applications above the Service API, core, and Tool API, with tools and runtime providers below, alongside a circular engineering lifecycle connecting Program, Test, Debug, Deploy, and Operate." loading="lazy" decoding="async">
+              <figcaption>The rDSN execution stack and engineering lifecycle. Tools and local runtime providers sit behind the Tool API alongside the Service API and core, allowing the same tooling architecture to support applications across Program, Test, Debug, Deploy, and Operate.<span class="figure-credit">Source: Microsoft/rDSN repository (MIT License).</span></figcaption>
+            </figure>
+
+            <h3>Task Aspects and Join Points</h3>
+            <p>The kernel exposes join points around task interactions and environment operations.</p>
+            <p>Tools can use these hooks to observe execution events, extend execution state, and intervene in selected operations without modifying application or framework code.</p>
+            <p>The tooling model supports three levels of capability:</p>
+            <ul>
+              <li><strong>Monitor:</strong> Observe execution and collect information.</li>
+              <li><strong>Taint:</strong> Propagate additional information across execution interactions.</li>
+              <li><strong>Manipulate:</strong> Intervene in execution and control selected behaviors.</li>
+            </ul>
+
+            <h3>Tools and Toollets</h3>
+            <p>rDSN distinguishes between two kinds of pluggable tooling components.</p>
+            <p><strong>Tools</strong> provide alternative execution environments, such as native execution or emulated execution.</p>
+            <p><strong>Toollets</strong> provide composable extensions, such as tracing, profiling, and fault injection.</p>
+            <p>This distinction allows multiple toollets to operate over a shared execution model while the underlying execution environment can be replaced when needed.</p>
+
+            <h3>From Execution Control to Testing and Diagnosis</h3>
+            <p>This architecture enables several important capabilities:</p>
+            <ul>
+              <li><strong>Model checking:</strong> Explore scheduling interleavings, message reordering, delays, and failures.</li>
+              <li><strong>Replay:</strong> Reproduce execution scenarios using recorded or deterministically regenerated decisions.</li>
+              <li><strong>Fault injection:</strong> Introduce controlled failures through execution hooks.</li>
+              <li><strong>Task exploration:</strong> Extract and visualize task dependencies across threads and machines.</li>
+              <li><strong>Global state inspection:</strong> Inspect system state under controlled execution.</li>
+              <li><strong>Progressive complexity analysis:</strong> Gradually vary system size, resource allocation, and failure conditions to investigate correctness and performance.</li>
+            </ul>
+            <p>Crucially, these tools operate through the kernel's interfaces, without requiring changes to upper-layer applications and frameworks.</p>
+            <p>This is what makes tooling support an architectural property rather than an independent collection of utilities.</p>
+          </section>
+
+          <section id="enables" class="project-section">
+            <h2>What the Architecture Enables</h2>
+            <p>The combination of a task microkernel, service frameworks, and integrated tooling supports several development scenarios.</p>
+
+            <h3>From Local Components to Distributed Services</h3>
+            <p>Existing application components can be hosted within rDSN's service model and extended with replication, partitioning, failover, and membership management.</p>
+
+            <h3>Alternative Execution Environments</h3>
+            <p>Applications can run against different runtime providers, including emulated environments used for testing and controlled execution.</p>
+
+            <h3>Reusable Reliability Tools</h3>
+            <p>Testing, tracing, replay, profiling, and fault injection can be developed as independent components and applied through shared execution interfaces.</p>
+
+            <h3>Integration with Existing Systems</h3>
+            <p>The framework was designed to accommodate existing components and environments.</p>
+            <p>The original project introduction documents integration with Xiaomi's cluster-management infrastructure, reuse of existing logging and performance-counter systems, and interoperability with legacy Java programs through customized Thrift message parsing and encoding support.</p>
+            <p>These examples illustrate an important design goal: introducing a common architectural foundation without requiring every existing component to be rewritten.</p>
+          </section>
+
+          <section id="adoption" class="project-section">
+            <h2>Deployment and Adoption</h2>
+            <p>rDSN was developed at Microsoft Research Asia for practical cloud-service development and was subsequently open-sourced.</p>
+            <p>The original project materials document production adoption and integration scenarios, including:</p>
+            <ul>
+              <li>Distributed service infrastructure associated with Microsoft Bing.</li>
+              <li>Xiaomi's use of rDSN-based stateful service frameworks with RocksDB.</li>
+              <li>Integration with existing cluster-management, logging, and monitoring infrastructure.</li>
+              <li>Interoperability with legacy Java services.</li>
+            </ul>
+            <p>In the Xiaomi adoption example, the project introduction describes using RocksDB with rDSN's stateful service framework as an alternative to existing HBase/Redis clusters, citing differences in latency behavior, recovery, consistency, and reconfiguration support.</p>
+            <p>The framework was designed to support both new distributed applications and the gradual integration of existing systems.</p>
+            <p>Its open-source release made the architecture, implementation, documentation, and examples available beyond its original development environment.</p>
+          </section>
+
+          <section id="contributions" class="project-section">
+            <h2>Key Contributions</h2>
+            <p>rDSN's contributions can be understood through four connected architectural ideas.</p>
+
+            <h3>1. A task-centric microkernel for distributed infrastructure</h3>
+            <p>A common execution abstraction and explicit kernel boundary provide a foundation for coordinating applications, frameworks, tools, and runtime resources.</p>
+
+            <h3>2. Explicit mediation of dependencies and nondeterminism</h3>
+            <p>System interactions are exposed through well-defined APIs and kernel mechanisms, making execution dependencies more accessible to analysis and control.</p>
+
+            <h3>3. Native and composable tooling</h3>
+            <p>Testing, debugging, replay, model checking, tracing, and fault injection become first-class capabilities built on the same execution model as the applications they analyze.</p>
+
+            <h3>4. Reusable distributed-service frameworks</h3>
+            <p>Common mechanisms for scale-out, replication, partitioning, and failover can be applied across different application scenarios.</p>
+
+            <p>Together, these ideas address a recurring problem in distributed-system engineering: independently developed mechanisms must not only be reusable, but must also share enough execution semantics to work together reliably.</p>
+          </section>
+
+          <section id="context" class="project-section">
+            <h2>Research Context</h2>
+            <p>rDSN emerged from practical work on building, testing, debugging, and operating production distributed systems.</p>
+            <p>It was not originally designed as an implementation of a general theory. Its architecture evolved around recurring engineering difficulties: implicit dependencies, nondeterministic execution, conflicting reliability mechanisms, and the difficulty of integrating tools into complex systems.</p>
+            <p>One important architectural observation is that tools for testing, debugging, and reliability often need to observe and control the same underlying execution events.</p>
+            <p>When each tool independently reconstructs those events, integration becomes increasingly fragile. A shared execution abstraction and mediation boundary provide a more systematic foundation.</p>
+            <p>This makes rDSN more than a reusable distributed framework. It is an exploration of how system architecture can make execution behavior explicit enough for both components and tools to reason about it.</p>
+          </section>
+
+          <section id="resources" class="project-section">
+            <h2>Publications and Resources</h2>
+
+            <h3>Source Code</h3>
+            <ul>
+              <li><a href="https://github.com/Microsoft/rDSN" rel="noopener noreferrer" target="_blank">Microsoft/rDSN — GitHub Repository ↗</a></li>
+            </ul>
+
+            <h3>Documentation</h3>
+            <p>The project repository includes the official documentation, full project introduction, API reference, and tutorials:</p>
+            <ul>
+              <li>rDSN Official Documentation</li>
+              <li><a href="https://github.com/Microsoft/rDSN/blob/master/resources/rDSN.full.2016.10.pdf" rel="noopener noreferrer" target="_blank">Full Project Introduction (PDF) ↗</a></li>
+              <li>API Reference</li>
+              <li>Tutorials</li>
+            </ul>
+
+            <h3>Related Research</h3>
+            <p>The following works represent related research directions and technologies in distributed-system development, reliability, debugging, and performance. They should not all be interpreted as publications introducing rDSN itself.</p>
+            <ul>
+              <li>R2: An Application-Level Kernel for Record and Replay — OSDI 2008</li>
+              <li>D3S: Debugging Deployed Distributed Systems — NSDI 2008</li>
+              <li>MoDIST: Transparent Model Checking of Unmodified Distributed Systems — NSDI 2009</li>
+              <li>G2: A Graph Processing System for Diagnosing Distributed Systems — USENIX ATC 2011</li>
+              <li>Rex: Replication at the Speed of Multi-core — EuroSys 2014</li>
+              <li>Failure Recovery: When the Cure Is Worse Than the Disease — HotOS 2013</li>
+            </ul>
+          </section>
+
+          <section id="provenance" class="project-section">
+            <h2>Project Provenance</h2>
+            <p>rDSN was developed within Microsoft Research Asia and originally targeted production distributed-system development, including Microsoft Bing.</p>
+            <p>This page describes the project in its original institutional and technical context. Individual contributions, implementation ownership, and publication attribution should be understood in the context of the original project and its collaborators.</p>
+            <p>Figures on this page are reproduced from the Microsoft/rDSN repository under the MIT License.</p>
+            <p>Institutional research and production systems are included only where the underlying material is public or approved for public disclosure. Rights in institutional research, source code, production systems, and trademarks remain with their respective owners.</p>
+          </section>
+        </article>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="page-shell footer-grid">
+        <a class="footer-brand" href="../../" aria-label="Second Order Scaling home">SOS<span>Second Order Scaling</span></a>
+        <p>Second Order Scaling is a SoftDynamics research program.<br><span class="footer-contact">Contact · <a href="mailto:contact@softdynamics.ai">contact@softdynamics.ai</a> · <a href="https://x.com/imzhenyu" rel="noopener noreferrer" target="_blank">X · @imzhenyu</a></span></p>
+        <div class="footer-domain"><span>softdynamics.ai</span></div>
+        <aside class="footer-provenance">
+          <p>Projects are included based on their relevance to the research questions explored here, with their original institutional context, contributions, and ownership preserved.</p>
+        </aside>
+      </div>
+    </footer>
+    <!-- Cloudflare Web Analytics -->
+    <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "6ec8514e73264a69ada0e27da60bd9e3"}'></script>
+    <!-- End Cloudflare Web Analytics -->
+  </body>
+</html>
