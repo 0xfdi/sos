@@ -2018,104 +2018,6 @@ svg {
   line-height: 1.55 !important;
 }
 
-.project-diagram {
-  margin: 28px 0 0;
-  padding: 26px;
-  border: 1px solid var(--line);
-  background: var(--white);
-}
-
-.arch-stack {
-  display: flex;
-  flex-direction: column;
-  align-items: stretch;
-  gap: 8px;
-}
-
-.arch-box {
-  padding: 11px 16px;
-  border: 1px solid var(--line-strong);
-  color: var(--ink-soft);
-  font-family: var(--font-mono);
-  font-size: 9px;
-  letter-spacing: 0.08em;
-  text-align: center;
-  text-transform: uppercase;
-  background: var(--paper);
-}
-
-.arch-box.arch-kernel {
-  padding: 18px 20px;
-  border-color: var(--ink);
-  background: var(--ink);
-  color: var(--white);
-  text-align: left;
-}
-
-.arch-box.arch-kernel strong {
-  display: block;
-  color: var(--white);
-  font-family: var(--font-sans);
-  font-size: 19px;
-  letter-spacing: -0.02em;
-  text-transform: none;
-}
-
-.arch-box.arch-kernel span {
-  display: block;
-  margin-top: 7px;
-  color: var(--sage);
-  font-size: 10px;
-  letter-spacing: 0.02em;
-  line-height: 1.6;
-  text-transform: none;
-}
-
-.arch-arrow {
-  color: var(--accent);
-  font-size: 15px;
-  line-height: 1;
-  text-align: center;
-}
-
-.arch-branches {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 10px;
-}
-
-.arch-branch {
-  padding: 14px 16px;
-  border: 1px solid var(--line);
-  background: var(--paper);
-}
-
-.arch-branch h3 {
-  margin: 0;
-  padding-bottom: 9px;
-  border-bottom: 1px solid var(--line);
-  color: var(--accent);
-  font-family: var(--font-mono);
-  font-size: 8px;
-  font-weight: 500;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
-.arch-branch p {
-  margin-top: 9px;
-  color: var(--ink-soft);
-  font-size: 12px;
-  line-height: 1.7;
-}
-
-.project-diagram figcaption {
-  margin-top: 16px;
-  color: var(--muted);
-  font-size: 11px;
-  line-height: 1.7;
-}
-
 .project-figure {
   margin: 30px 0 0;
   padding: 22px;
@@ -2199,13 +2101,6 @@ svg {
     font-size: clamp(54px, 15vw, 82px);
   }
 
-  .project-diagram {
-    padding: 18px;
-  }
-
-  .arch-branches {
-    grid-template-columns: 1fr;
-  }
 }
 
 @media (max-width: 480px) {

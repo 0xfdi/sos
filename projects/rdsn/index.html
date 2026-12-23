@@ -127,11 +127,6 @@
             <p>rDSN approaches this problem by introducing a common execution abstraction and placing a microkernel at the boundary through which system interactions are mediated.</p>
             <p>Rather than allowing applications, frameworks, tools, and local runtime libraries to interact through arbitrary dependencies, rDSN establishes explicit interfaces and a shared execution model.</p>
 
-            <figure class="project-figure project-figure--medium">
-              <img src="figures/arch.png" width="465" height="281" alt="Side-by-side architecture diagram contrasting common practice, where intrusive tools and direct dependencies cut across application layers, with rDSN, where applications, frameworks, local runtime service providers, and tools meet through Service API, Tool API, and a common service kernel." loading="lazy" decoding="async">
-              <figcaption>Common practice versus rDSN. In common practice, applications, frameworks, runtime libraries, and tools interact through direct and often intrusive dependencies. In rDSN, they meet through explicit Service API, Tool API, and service-kernel boundaries.<span class="figure-credit">Source: Microsoft/rDSN repository (MIT License).</span></figcaption>
-            </figure>
-
             <p>This architecture has three important properties:</p>
             <ol class="project-principles">
               <li><strong>Explicit contracts</strong> — System interactions are expressed through defined APIs rather than hidden dependencies.</li>
@@ -146,33 +141,9 @@
             <h2>Architecture</h2>
             <p>rDSN organizes distributed-system development around a task microkernel and a set of independently developed components.</p>
 
-            <figure class="project-diagram" aria-labelledby="arch-caption">
-              <div class="arch-stack">
-                <div class="arch-box">Applications</div>
-                <div class="arch-arrow" aria-hidden="true">↓</div>
-                <div class="arch-box">Service API</div>
-                <div class="arch-arrow" aria-hidden="true">↓</div>
-                <div class="arch-box arch-kernel">
-                  <strong>Task Microkernel</strong>
-                  <span>Task execution model · Task queues · Thread pools · Explicit contracts</span>
-                </div>
-                <div class="arch-arrow" aria-hidden="true">↓</div>
-                <div class="arch-branches">
-                  <div class="arch-branch">
-                    <h3>Tool API</h3>
-                    <p>Join points<br>State extensions<br>Tools and toollets</p>
-                  </div>
-                  <div class="arch-branch">
-                    <h3>Component Providers</h3>
-                    <p>Network<br>Disk<br>Locks and queues</p>
-                  </div>
-                  <div class="arch-branch">
-                    <h3>Service Frameworks</h3>
-                    <p>Replication<br>Partitioning<br>Failover</p>
-                  </div>
-                </div>
-              </div>
-              <figcaption id="arch-caption">Tools enter execution through kernel join points rather than observing the system from outside. Component providers and service frameworks share the same mediated execution boundary.</figcaption>
+            <figure class="project-figure project-figure--medium">
+              <img src="figures/arch.png" width="465" height="281" alt="Side-by-side architecture diagram contrasting common practice, where intrusive tools and direct dependencies cut across application layers, with rDSN, where applications, frameworks, local runtime service providers, and tools meet through Service API, Tool API, and a common service kernel." loading="lazy" decoding="async">
+              <figcaption>Common practice versus rDSN's microkernel architecture. In common practice, applications, frameworks, runtime libraries, and tools interact through direct and often intrusive dependencies. In rDSN, they meet through explicit Service API, Tool API, and service-kernel boundaries.<span class="figure-credit">Source: Microsoft/rDSN repository (MIT License).</span></figcaption>
             </figure>
 
             <h3>1. Task Microkernel</h3>
