@@ -54,8 +54,8 @@
             <div><dt>Type</dt><dd>Distributed Systems Framework</dd></div>
             <div><dt>Origin</dt><dd>Microsoft Research Asia</dd></div>
             <div><dt>Context</dt><dd>Institutional Research · Production Systems</dd></div>
-            <div><dt>Role</dt><dd>To be specified</dd></div>
-            <div><dt>Period</dt><dd>To be specified</dd></div>
+            <div><dt>Role</dt><dd>Initiator, Architect, Project Lead</dd></div>
+            <div><dt>Period</dt><dd>2014–2016</dd></div>
             <div><dt>Status</dt><dd>Open Source</dd></div>
             <div><dt>License</dt><dd>MIT</dd></div>
             <div><dt>Repository</dt><dd><a href="https://github.com/Microsoft/rDSN" rel="noopener noreferrer" target="_blank">Microsoft/rDSN ↗</a></dd></div>
@@ -89,7 +89,7 @@
             <p>rDSN (Robust Distributed System Nucleus) explores a different architectural approach: make these interactions explicit and provide a common foundation through which system components and tools can work together.</p>
             <p>At its core, rDSN is a <strong>task-centric microkernel</strong>. Applications, distributed frameworks, tools, and local runtime providers interact through well-defined APIs and kernel-mediated execution mechanisms. This creates a common execution model in which dependencies and nondeterministic behaviors can be observed and manipulated.</p>
             <p>The goal is not merely to provide reusable distributed-system components. It is to make distributed systems more understandable, testable, and controllable throughout their development and operation.</p>
-            <p>Originally developed at Microsoft Research Asia, rDSN was designed for practical cloud-service development and subsequently released as open source. Its architecture and components were used in production environments, including Microsoft and Xiaomi.</p>
+            <p>Originally developed at Microsoft Research Asia, rDSN was designed for practical cloud-service development and subsequently released as open source. Its architecture and components have been used in production environments, including Microsoft Bing, Microsoft Office, Xiaomi, and Ant Group.</p>
           </section>
 
           <section id="problem" class="project-section">
@@ -284,14 +284,14 @@
           <section id="adoption" class="project-section">
             <h2>Deployment and Adoption</h2>
             <p>rDSN was developed at Microsoft Research Asia for practical cloud-service development and was subsequently open-sourced.</p>
-            <p>The original project materials document production adoption and integration scenarios, including:</p>
+            <p>rDSN has been used in production environments across several organizations:</p>
             <ul>
-              <li>Distributed service infrastructure associated with Microsoft Bing.</li>
-              <li>Xiaomi's use of rDSN-based stateful service frameworks with RocksDB.</li>
-              <li>Integration with existing cluster-management, logging, and monitoring infrastructure.</li>
-              <li>Interoperability with legacy Java services.</li>
+              <li><strong>Microsoft:</strong> Distributed service infrastructure in Microsoft Bing and Microsoft Office.</li>
+              <li><strong>Xiaomi:</strong> Stateful service frameworks with RocksDB, further developed and promoted as part of Apache Pegasus.</li>
+              <li><strong>Ant Group:</strong> Runtime for the ARCoS project, which will be introduced separately on this site.</li>
             </ul>
             <p>In the Xiaomi adoption example, the project introduction describes using RocksDB with rDSN's stateful service framework as an alternative to existing HBase/Redis clusters, citing differences in latency behavior, recovery, consistency, and reconfiguration support.</p>
+            <p>The original project materials also document integration with existing cluster-management, logging, and monitoring infrastructure, and interoperability with legacy Java programs through customized Thrift message parsing and encoding support.</p>
             <p>The framework was designed to support both new distributed applications and the gradual integration of existing systems.</p>
             <p>Its open-source release made the architecture, implementation, documentation, and examples available beyond its original development environment.</p>
           </section>
@@ -344,12 +344,13 @@
             <h3>Related Research</h3>
             <p>The following works represent related research directions and technologies in distributed-system development, reliability, debugging, and performance. They should not all be interpreted as publications introducing rDSN itself.</p>
             <ul>
-              <li>R2: An Application-Level Kernel for Record and Replay — OSDI 2008</li>
-              <li>D3S: Debugging Deployed Distributed Systems — NSDI 2008</li>
-              <li>MoDIST: Transparent Model Checking of Unmodified Distributed Systems — NSDI 2009</li>
-              <li>G2: A Graph Processing System for Diagnosing Distributed Systems — USENIX ATC 2011</li>
-              <li>Rex: Replication at the Speed of Multi-core — EuroSys 2014</li>
-              <li>Failure Recovery: When the Cure Is Worse Than the Disease — HotOS 2013</li>
+              <li><a href="https://www.usenix.org/legacy/events/osdi08/tech/full_papers/guo/guo.pdf" rel="noopener noreferrer" target="_blank">R2: An Application-Level Kernel for Record and Replay ↗</a> — OSDI 2008</li>
+              <li><a href="https://www.microsoft.com/en-us/research/wp-content/uploads/2008/02/d3s_nsdi08.pdf" rel="noopener noreferrer" target="_blank">D3S: Debugging Deployed Distributed Systems ↗</a> — NSDI 2008</li>
+              <li><a href="https://www.cs.columbia.edu/~junfeng/papers/modist-nsdi09.pdf" rel="noopener noreferrer" target="_blank">MoDIST: Transparent Model Checking of Unmodified Distributed Systems ↗</a> — NSDI 2009</li>
+              <li><a href="https://www.usenix.org/legacy/events/atc11/tech/final_files/GuoZhou.pdf" rel="noopener noreferrer" target="_blank">G2: A Graph Processing System for Diagnosing Distributed Systems ↗</a> — USENIX ATC 2011</li>
+              <li><a href="https://www.microsoft.com/en-us/research/wp-content/uploads/2016/02/FailureRecoveryBeEvil.pdf" rel="noopener noreferrer" target="_blank">Failure Recovery: When the Cure Is Worse Than the Disease ↗</a> — HotOS 2013</li>
+              <li><a href="https://www.microsoft.com/en-us/research/wp-content/uploads/2016/02/ppaxos.pdf" rel="noopener noreferrer" target="_blank">Rex: Replication at the Speed of Multi-core ↗</a> — EuroSys 2014</li>
+              <li><a href="https://www.microsoft.com/en-us/research/wp-content/uploads/2016/02/zion.techreport.pdf" rel="noopener noreferrer" target="_blank">Arming Cloud Services with Task Aspects ↗</a> — MSR Technical Report 2014</li>
             </ul>
           </section>
 
