@@ -290,6 +290,7 @@
           <section id="context" class="project-section">
             <h2>Research Context</h2>
             <p>rDSN emerged from practical work on building, testing, debugging, and operating production distributed systems.</p>
+            <p>A key reason for initiating rDSN was that many of our previous tools and frameworks for dealing with distributed systems were not stable or were fragile. Built independently and often dependent on implicit assumptions about execution, they were difficult to maintain as systems evolved and difficult to compose with one another.</p>
             <p>It was not originally designed as an implementation of a general theory. Its architecture evolved around recurring engineering difficulties: implicit dependencies, nondeterministic execution, conflicting reliability mechanisms, and the difficulty of integrating tools into complex systems.</p>
             <p>One important architectural observation is that tools for testing, debugging, and reliability often need to observe and control the same underlying execution events.</p>
             <p>When each tool independently reconstructs those events, integration becomes increasingly fragile. A shared execution abstraction and mediation boundary provide a more systematic foundation.</p>
