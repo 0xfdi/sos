@@ -2071,8 +2071,25 @@ svg {
   line-height: 1.8;
 }
 
+.project-groups {
+  margin-top: 44px;
+}
+
+.project-group + .project-group {
+  margin-top: 56px;
+}
+
+.project-group-title {
+  margin: 0;
+  color: var(--ink);
+  font-size: clamp(20px, 2vw, 26px);
+  font-weight: 550;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+}
+
 .project-list {
-  margin: 40px 0 0;
+  margin: 14px 0 0;
   padding: 0;
   list-style: none;
   border-top: 1px solid var(--line-strong);
