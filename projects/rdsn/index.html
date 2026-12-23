@@ -77,7 +77,6 @@
             <li><a href="#adoption">Deployment and adoption</a></li>
             <li><a href="#contributions">Key contributions</a></li>
             <li><a href="#context">Research context</a></li>
-            <li><a href="#research-perspective">Research perspective</a></li>
             <li><a href="#resources">Publications and resources</a></li>
             <li><a href="#provenance">Project provenance</a></li>
           </ol>
@@ -291,19 +290,12 @@
           <section id="context" class="project-section">
             <h2>Research Context</h2>
             <p>rDSN emerged from practical work on building, testing, debugging, and operating production distributed systems.</p>
-            <p>A key reason for initiating rDSN was that many of our previous tools and frameworks for dealing with distributed systems were not stable or were fragile. Built independently and often dependent on implicit assumptions about execution, they were difficult to maintain as systems evolved and difficult to compose with one another.</p>
-            <p>It was not originally designed as an implementation of a general theory. Its architecture evolved around recurring engineering difficulties: implicit dependencies, nondeterministic execution, conflicting reliability mechanisms, and the difficulty of integrating tools into complex systems.</p>
-            <p>One important architectural observation is that tools for testing, debugging, and reliability often need to observe and control the same underlying execution events.</p>
+            <p>A key reason for initiating rDSN was that many of our existing tools and frameworks for dealing with distributed systems were fragile. Built independently and often relying on implicit assumptions about execution, they were difficult to maintain as systems evolved and difficult to compose with one another.</p>
+            <p>rDSN was not originally designed as an implementation of a general theory. Its architecture evolved around recurring engineering difficulties: implicit dependencies, nondeterministic execution, conflicting reliability mechanisms, and the difficulty of integrating tools into complex systems.</p>
+            <p>One important architectural observation was that tools for testing, debugging, and reliability often need to observe and control the same underlying execution events.</p>
             <p>When each tool independently reconstructs those events, integration becomes increasingly fragile. A shared execution abstraction and mediation boundary provide a more systematic foundation.</p>
-            <p>This makes rDSN more than a reusable distributed framework. It is an exploration of how system architecture can make execution behavior explicit enough for both components and tools to reason about it.</p>
-          </section>
-
-          <section id="research-perspective" class="project-section">
-            <h2>Research Perspective</h2>
-            <p>rDSN began with a practical challenge: building robust distributed systems whose behavior could be understood, controlled, and tested as they grew in complexity.</p>
-            <p>One lesson from this work was that modularity alone is not enough. When applications, runtime mechanisms, resources, and diagnostic tools interact, they need a shared execution abstraction and explicit boundaries for those interactions.</p>
-            <p>This perspective continues to inform our broader research interests: how to make computational structures easier to understand, derive, compose, and evolve as systems grow in capability and complexity.</p>
-            <p>It is one of the experiences that motivates the broader questions explored in <a href="../../#perspective">Second-Order Scaling</a>.</p>
+            <p>In this sense, rDSN was more than a reusable distributed framework. It explored how system architecture could make execution behavior explicit enough for both components and tools to reason about it.</p>
+            <p>This experience is part of the broader research journey behind <a href="../../#perspective">Second-Order Scaling</a>.</p>
           </section>
 
           <section id="resources" class="project-section">
