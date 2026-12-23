@@ -1352,34 +1352,14 @@ svg {
 .footer-provenance {
   grid-column: 1 / -1;
   padding-top: 25px;
-  display: grid;
-  grid-template-columns: 1fr 2fr;
-  align-items: start;
-  gap: 48px;
   border-top: 1px solid rgba(255, 255, 255, 0.13);
 }
 
-.footer-provenance strong {
-  color: rgba(255, 254, 249, 0.84);
-  font-family: var(--font-mono);
-  font-size: 10px;
-  font-weight: 500;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-}
-
 .footer-provenance p {
-  max-width: 880px;
-  color: rgba(255, 254, 249, 0.7);
+  max-width: 920px;
+  color: rgba(255, 254, 249, 0.62);
   font-size: 12px;
   line-height: 1.75;
-}
-
-@media (max-width: 720px) {
-  .footer-provenance {
-    grid-template-columns: 1fr;
-    gap: 12px;
-  }
 }
 
 /* Responsive */
