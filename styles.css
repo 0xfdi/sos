@@ -2056,6 +2056,96 @@ svg {
   letter-spacing: 0.04em;
 }
 
+.project-index-title {
+  font-size: clamp(56px, 7vw, 92px);
+}
+
+.project-index {
+  padding-block: 64px 112px;
+}
+
+.project-index-intro {
+  max-width: 760px;
+  color: var(--ink-soft);
+  font-size: 17px;
+  line-height: 1.8;
+}
+
+.project-list {
+  margin: 40px 0 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--line-strong);
+}
+
+.project-list-item {
+  border-bottom: 1px solid var(--line);
+}
+
+.project-list-link {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 24px;
+  padding: 28px 4px;
+  transition: background-color 180ms ease, padding 180ms ease;
+}
+
+.project-list-link:hover,
+.project-list-link:focus-visible {
+  padding-inline: 18px;
+  background: var(--white);
+}
+
+.project-list-number {
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+}
+
+.project-list-main {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.project-list-title {
+  color: var(--ink);
+  font-size: clamp(28px, 3vw, 40px);
+  font-weight: 550;
+  letter-spacing: -0.045em;
+  line-height: 1.1;
+}
+
+.project-list-summary {
+  max-width: 640px;
+  color: var(--ink-soft);
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+.project-list-domains {
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.project-list-arrow {
+  color: var(--accent);
+  font-size: 22px;
+  line-height: 1;
+}
+
+.project-index-note {
+  margin-top: 24px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
 @media (max-width: 940px) {
   .project-snapshot {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -2091,6 +2181,21 @@ svg {
 @media (max-width: 720px) {
   .project-shell {
     width: min(calc(100% - 40px), 1120px);
+  }
+
+  .project-list-link {
+    grid-template-columns: 28px minmax(0, 1fr) auto;
+    gap: 14px;
+    padding: 22px 0;
+  }
+
+  .project-list-link:hover,
+  .project-list-link:focus-visible {
+    padding-inline: 10px;
+  }
+
+  .project-index {
+    padding-block: 48px 86px;
   }
 
   .project-hero {
