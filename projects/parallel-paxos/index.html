@@ -73,8 +73,7 @@
             <li><a href="#insight">Key insight</a></li>
             <li><a href="#architecture">Architecture</a></li>
             <li><a href="#recording">Recording and following</a></li>
-            <li><a href="#programming-model">Programming model</a></li>
-            <li><a href="#evaluation">Evaluation</a></li>
+            <li><a href="#evaluation">Implementation and evaluation</a></li>
             <li><a href="#relationships">Relationship to other approaches</a></li>
             <li><a href="#contributions">Key contributions</a></li>
             <li><a href="#context">Research context</a></li>
@@ -86,46 +85,39 @@
         <article class="project-body">
           <section id="overview" class="project-section">
             <h2>Overview</h2>
-            <p>Parallel Paxos (published as <em>Rex: Replication at the Speed of Multi-core</em>) is a replicated state-machine framework designed for multi-core servers.</p>
-            <p>Classic state-machine replication reaches agreement on a totally ordered sequence of requests and executes them sequentially on every replica. That model matches single-core servers, but it leaves much of the parallel capacity of multi-core machines unused.</p>
-            <p>Parallel Paxos starts from a different observation: the total ordering of requests is a simplifying convenience, not a requirement for consistency. What replicas must share is the set of non-deterministic decisions that determine how a concurrent execution unfolds.</p>
-            <p>The framework therefore separates execution from agreement. A primary executes requests concurrently and records the causal dependencies among synchronization events in a growing, partially ordered trace. Replicas then agree on a sequence of these traces through multi-instance Paxos, and secondary replicas replay the execution concurrently while respecting the recorded causal order.</p>
-            <p>The result is a replication framework that preserves an application's inherent parallelism while maintaining strong consistency.</p>
+            <p>Parallel Paxos (published as <em>Rex: Replication at the Speed of Multi-core</em>) is a replicated state-machine framework for multi-core servers.</p>
+            <p>Classic state-machine replication agrees on a total order of requests and executes them sequentially on every replica. That model fits single-core servers, but it leaves much of the parallel capacity of multi-core machines unused.</p>
+            <p>Parallel Paxos separates execution from agreement. A primary executes requests concurrently and records causal dependencies in a growing, partially ordered trace. Replicas agree on a sequence of these traces through multi-instance Paxos, and secondaries replay committed traces concurrently while respecting the recorded causal order.</p>
+            <p>On 12-core machines with hyper-threading, applications on Parallel Paxos reached up to 16 times the throughput of standard replicated state machines while preserving strong consistency.</p>
           </section>
 
           <section id="problem" class="project-section">
             <h2>The Problem: Sequential Assumptions on Multi-Core Servers</h2>
-            <p>Online services increasingly run on clusters of multi-core commodity servers. To use those machines effectively, server applications process requests concurrently in thread pools and coordinate access to shared data with locks and other synchronization primitives.</p>
-            <p>State-machine replication, however, was built around a different execution model:</p>
+            <p>Server applications process requests concurrently in thread pools and coordinate shared data with locks and other synchronization primitives. Classic state-machine replication assumes a different execution model:</p>
             <ul>
               <li>Replicas agree on a total order of requests.</li>
               <li>Each replica executes those requests sequentially in that order.</li>
-              <li>Replicas remain consistent because they process the same requests deterministically from the same initial state.</li>
+              <li>Replicas stay consistent by executing deterministically from the same initial state.</li>
             </ul>
-            <p>On a multi-core server, this sequential model no longer matches how applications actually run. Thread scheduling and lock contention introduce non-determinism: concurrent request handlers may observe different interleavings and reach different states even when they process the same requests.</p>
-
-            <h3>Determinism and Parallelism</h3>
-            <p>One response is to make concurrent execution deterministic so that ordinary state-machine replication remains applicable. Deterministic parallelism, however, has typically required reduced expressiveness, specialized runtime support, or hardware changes, and its overhead has limited its use in production systems.</p>
-            <p>Another response is to batch requests into mostly non-conflicting groups, as in execute-verify systems such as Eve. Parallel Paxos takes a different route: replicas do not execute independently and verify afterwards; they agree on the non-deterministic decisions made during a concurrent execution and replay them.</p>
+            <p>Thread scheduling and lock contention introduce non-determinism. Concurrent handlers may observe different interleavings and reach different states even when processing the same requests, breaking the assumption behind sequential replication.</p>
+            <p>Deterministic parallelism has been a promising response, but without architectural support it has generally reduced expressiveness or performance. Another response is to batch requests into mostly non-conflicting groups, as in execute-verify systems such as Eve. Parallel Paxos takes a different route: replicas agree on the non-deterministic decisions made during concurrent execution and replay them.</p>
             <p class="project-callout">The central tension was not concurrency versus consistency. It was the assumption that consistency requires forcing every concurrent execution into a single sequential order.</p>
           </section>
 
           <section id="insight" class="project-section">
             <h2>Key Insight: Agree on Traces, Not Totally Ordered Requests</h2>
-            <p>Parallel Paxos approaches the problem by changing what replicas must agree on. A concurrent execution is determined by the incoming requests, their assignment to threads, and the order of synchronization events across those threads. The framework captures these synchronization events and the causal dependencies between them as a trace.</p>
-            <p>Agreement then operates on partial-order traces rather than on a totally ordered sequence of requests:</p>
+            <p>A concurrent execution is determined by the incoming requests, their assignment to threads, and the order of synchronization events across those threads. Parallel Paxos records these events and the causal dependencies between them as a trace, and asks replicas to agree on partial-order traces rather than on a total order of requests.</p>
             <ol class="project-principles">
-              <li><strong>Execute first.</strong> A primary processes requests concurrently and records a growing trace of non-deterministic decisions.</li>
-              <li><strong>Agree on traces.</strong> Replicas use multi-instance Paxos to commit a sequence of growing traces on which all replicas agree.</li>
-              <li><strong>Follow concurrently.</strong> Secondary replicas replay the agreed execution, preserving the same causal order while retaining as much parallelism as the trace allows.</li>
+              <li><strong>Execute.</strong> A primary processes requests concurrently and records a growing trace of non-deterministic decisions.</li>
+              <li><strong>Agree.</strong> Multi-instance Paxos commits a sequence of growing traces that satisfy a prefix condition.</li>
+              <li><strong>Follow.</strong> Secondary replicas replay the agreed execution, preserving its causal order and its inherent parallelism.</li>
             </ol>
-            <p>Because traces are partial orders rather than total orders, agreement no longer serializes execution. The trace becomes a shared boundary between a concurrent primary and concurrent secondary replicas.</p>
-            <p>Correctness is defined as equivalence to a valid single-machine execution and rests on three properties: consensus on a sequence of traces, determinism when replaying a trace, and a prefix property ensuring that each committed trace extends the previous one.</p>
+            <p>Correctness is defined as equivalence to a valid single-machine execution, resting on three properties: consensus on the sequence of traces, determinism when replaying a trace, and the prefix property across successive traces.</p>
           </section>
 
           <section id="architecture" class="project-section">
             <h2>Architecture: Execute, Agree, Follow</h2>
-            <p>Parallel Paxos organizes replication around three stages: execute on the primary, agree on a sequence of traces, and follow the agreed traces on secondary replicas.</p>
+            <p>Parallel Paxos organizes replication around three stages: execute on the primary, agree on a sequence of traces, and follow committed traces on secondary replicas.</p>
 
             <figure class="project-figure project-pipeline" aria-labelledby="pipeline-caption">
               <div class="pipeline">
@@ -151,99 +143,76 @@
             </figure>
 
             <h3>1. Execute on the Primary</h3>
-            <p>The primary processes client requests concurrently in a thread pool. During execution, request handlers record causal dependencies among synchronization events such as lock and unlock operations.</p>
-            <p>A synchronization event is identified by its thread and a local logical clock. A causal edge records ordering between two events—for example, the unlock of a lock on one thread must precede its next acquisition on another.</p>
-            <p>The execution trace grows continuously. A cut selects one point in each thread; a cut is consistent when it includes every event that causally precedes an included event. These consistent cuts define the prefixes that can safely be proposed for agreement.</p>
+            <p>The primary processes client requests concurrently in a thread pool. Request handlers record causal dependencies among synchronization events such as lock and unlock operations. A synchronization event is identified by its thread and a local logical clock; a causal edge records ordering between two events—for example, the unlock of a lock on one thread must precede its next acquisition on another.</p>
+            <p>The execution trace grows continuously. A cut picks one point in each thread; a consistent cut includes every event that causally precedes an included event. These consistent cuts define the prefixes that can safely be proposed for agreement.</p>
 
             <h3>2. Agree on a Sequence of Traces</h3>
-            <p>Replicas use the multi-instance Paxos protocol to agree on a sequence of growing traces. Unlike independent requests in classic state-machine replication, traces in successive consensus instances are related: each committed trace must extend the previous one.</p>
-            <p>Parallel Paxos makes two notable design choices. It keeps at most one active consensus instance at a time, which removes the need to manage gaps between instances and simplifies the prefix property. And it co-locates the Paxos leader with the primary, so leader changes become primary changes.</p>
-            <p>A proposal can carry only the incremental information beyond the previously committed trace. The primary need not wait for secondary replay to complete before responding to clients; it must wait until a trace containing the request and its causal dependencies has been committed.</p>
+            <p>Replicas use multi-instance Paxos to agree on a sequence of growing traces. Successive traces are not independent: each committed trace must extend the previous one. Parallel Paxos keeps at most one active consensus instance at a time, which removes holes and simplifies the prefix property, and co-locates the Paxos leader with the primary so leader changes become primary changes.</p>
+            <p>A proposal can carry only the increment beyond the previously committed trace. The primary waits for consensus on a trace containing a request and its causal dependencies before responding to the client, but need not wait for secondary replay to finish.</p>
 
             <h3>3. Follow by Replaying Causal Order</h3>
-            <p>Secondary replicas follow committed traces. Before performing a synchronization event, a thread waits until every causally preceding event has executed. The implementation pauses the thread and registers with the thread responsible for the preceding event, which signals it when the dependency is satisfied.</p>
-            <p>Because the trace is a partial order, independent operations on secondaries can still execute concurrently. The recorded causal dependencies—not a single global order—determine the available parallelism.</p>
+            <p>Before performing a synchronization event, a secondary thread waits until every causally preceding event has executed; it registers with the thread responsible for the predecessor and resumes when signalled. Independent operations can still run concurrently, so parallelism is bounded by the recorded causal dependencies rather than by a global order.</p>
 
             <h3>Primary Changes and Checkpointing</h3>
-            <p>When the Paxos leader changes, the new leader learns the last committed trace, replays it, and only then becomes the primary and begins creating new proposals. This preserves the prefix condition across primary changes.</p>
-            <p>A demoted primary may have executed speculatively beyond the last committed trace, so it rolls back to a checkpoint or to the last common committed state. Checkpoints are created by secondary replicas at consistent cuts requested through consensus, and they also enable garbage collection of old trace prefixes and recovery of failed replicas.</p>
+            <p>When the Paxos leader changes, the new leader learns the last committed trace, replays it, and then becomes the primary and starts creating new proposals. A demoted primary rolls back speculative execution to a checkpoint or to the last committed state. Checkpoints are created by secondaries at consistent cuts requested through consensus; they also enable trace garbage collection and replica recovery.</p>
           </section>
 
           <section id="recording" class="project-section">
             <h2>Recording and Following Execution</h2>
-            <p>To follow a trace, a secondary must make the same non-deterministic choices as the primary. Parallel Paxos records and replays synchronization operations rather than forcing application threads into a fixed schedule.</p>
+            <p>Secondary replicas must make the same non-deterministic choices as the primary. Parallel Paxos records and replays synchronization operations rather than forcing a fixed thread schedule.</p>
 
-            <h3>Wrapping Synchronization Primitives</h3>
-            <p>Applications use Rex wrappers such as <strong>RexLock</strong>, <strong>RexReadWriteLock</strong>, and <strong>RexCond</strong> in place of standard synchronization primitives. In recording mode, a wrapper records causal edges between synchronization events. In replay mode, it waits for the required causal predecessors before performing the corresponding operation.</p>
-            <p>Because the only difference between recording and replay is the wrapper's working mode, an application can switch from replay to live execution when a secondary is promoted to primary.</p>
+            <h3>Wrapped Synchronization Primitives</h3>
+            <p>Applications replace standard synchronization primitives with <strong>RexLock</strong>, <strong>RexReadWriteLock</strong>, and <strong>RexCond</strong>. In recording mode, wrappers record causal edges; in replay mode, they wait for required predecessors before performing the operation. Because only the wrapper mode differs, a replica can switch from replay to live execution when promoted to primary.</p>
 
-            <h3>Three Requirements Beyond Classic Record and Replay</h3>
+            <h3>Requirements Beyond Classic Record and Replay</h3>
             <ul>
-              <li><strong>Mode change:</strong> a replaying replica must be able to become a primary, so resources cannot be faked during replay; operations are re-executed faithfully on real resources.</li>
-              <li><strong>Hybrid execution:</strong> a secondary may serve read requests in native mode alongside replayed write requests; wrappers avoid lock-state pollution between the two.</li>
-              <li><strong>Online replay:</strong> replay must keep pace with recording and preserve concurrency, rather than slowing execution to match an offline debugging tool.</li>
+              <li><strong>Mode change:</strong> a replaying replica must be able to become primary, so operations are re-executed on real resources rather than faked.</li>
+              <li><strong>Hybrid execution:</strong> a secondary may serve read requests natively alongside replayed writes; wrappers prevent lock-state pollution between them.</li>
+              <li><strong>Online replay:</strong> replay must keep pace with recording while preserving concurrency.</li>
             </ul>
 
-            <h3>Partial Order and Causal Edge Reduction</h3>
-            <p>Recording every event on a lock as a total order is simpler, but it imposes unnecessary dependencies during replay. Parallel Paxos records only the causal order needed to reproduce the execution and removes edges that are already implied by other edges or by ordering within a thread.</p>
-            <p>This optimization reduced the number of recorded causal edges by 58% to 99% in the evaluation, reducing both trace size and replay cost.</p>
-
-            <h3>Detecting Divergence and Benign Races</h3>
-            <p>Parallel Paxos includes opportunistic validity checks: result checking compares recorded return values with replayed results, and resource-version checking tracks how resources are used to expose data races earlier. A <strong>NATIVE EXEC</strong> macro allows developers to exclude deliberately benign regions from agreement and replay.</p>
-          </section>
-
-          <section id="programming-model" class="project-section">
-            <h2>Implementation and Programming Model</h2>
-            <p>Parallel Paxos is implemented in about 30,000 lines of C++, of which roughly 17,500 lines implement Paxos and common libraries for RPC, logging, and related infrastructure. The remainder covers synchronization wrappers, runtime support for replay, and tests.</p>
-            <p>Applications inherit <strong>RexRSM</strong> and <strong>RexRequest</strong>, implement request processing in an <strong>Execute</strong> handler, and replace synchronization primitives with Rex counterparts. Background tasks and timers can be registered through the framework.</p>
-            <p>Adapting an application involves two main steps: wrapping its service interface with <strong>RexRSM</strong> and <strong>RexRequest</strong>, and replacing its locks and condition variables with Rex primitives. The porting effort was typically 300–500 lines per application; checkpointing callbacks often required additional work because the original applications were not designed for checkpointing.</p>
-            <p>Applications built or ported on top of the framework include a thumbnail server, a distributed lock service, a simple file system, LevelDB, Kyoto Cabinet, and Memcached.</p>
+            <h3>Partial Order and Divergence Checking</h3>
+            <p>Recording every lock access as a total order is simple but imposes unnecessary dependencies during replay. Parallel Paxos records only the causal order needed to reproduce execution and removes edges implied by other edges or by intra-thread order, reducing recorded edges by 58% to 99% in the evaluation.</p>
+            <p>Result checking and resource-version checking expose divergence and data races early; a <strong>NATIVE EXEC</strong> macro lets developers exclude deliberately benign regions from agreement and replay.</p>
           </section>
 
           <section id="evaluation" class="project-section">
-            <h2>Evaluation</h2>
-            <p>Experiments ran on three-replica groups of 12-core machines with hyper-threading, 72 GB memory, three SCSI disks in RAID5, and a 40 Gbps network, tolerating one fail-stop failure.</p>
+            <h2>Implementation and Evaluation</h2>
+            <p>Parallel Paxos is implemented in about 30,000 lines of C++, roughly 17,500 of which implement Paxos and common infrastructure for RPC, logging, and related services. Applications inherit <strong>RexRSM</strong> and <strong>RexRequest</strong>, implement request handlers in <strong>Execute</strong>, and replace synchronization primitives with Rex counterparts; porting an application typically took 300–500 lines plus checkpointing callbacks.</p>
+            <p>Experiments ran on three-replica groups of 12-core machines with hyper-threading, 72 GB memory, three SCSI disks in RAID5, and a 40 Gbps network. Applications included a thumbnail server, a lock service, a simple file system, LevelDB, Kyoto Cabinet, and Memcached.</p>
             <ul>
-              <li><strong>Scaling and throughput:</strong> applications on Parallel Paxos achieved 3 to 16 times the throughput of standard replicated state machines, reaching up to 16 times on 12-core machines with hyper-threading.</li>
-              <li><strong>Recording overhead:</strong> execution and recording on the primary stayed within about 5% of native execution; end-to-end replicated throughput was bounded primarily by replay throughput.</li>
-              <li><strong>Trace size:</strong> each synchronization event added about 16 bytes to the trace, increasing log size by 0% to 70% depending on the application and thread count; this overhead was not the system bottleneck.</li>
-              <li><strong>Lock granularity:</strong> preserving the application's lock granularity preserved its scalability. Memcached did not scale well even natively because of large global locks, and Rex did not improve on that limitation.</li>
-              <li><strong>File system:</strong> the file system experiment saw up to 25% overhead relative to native execution, but increased concurrency more than compensated for it.</li>
-              <li><strong>Checkpointing and failover:</strong> on the thumbnail server, throughput dipped for about two seconds during checkpointing, recovered about five seconds after a primary failure when the new primary took over, and dipped for about thirty seconds while a restarted replica rejoined under aggressive flow control.</li>
+              <li><strong>Throughput:</strong> applications achieved 3 to 16 times the throughput of standard replicated state machines, reaching up to 16 times on 12-core machines with hyper-threading.</li>
+              <li><strong>Overhead:</strong> execution and recording on the primary stayed within about 5% of native execution; end-to-end replicated throughput was bounded mainly by replay. The file system saw up to 25% overhead over native, outweighed by concurrency gains.</li>
+              <li><strong>Trace cost:</strong> each synchronization event added about 16 bytes, increasing log size by 0% to 70% depending on application and thread count; this was not the bottleneck.</li>
+              <li><strong>Lock granularity:</strong> preserving application lock granularity preserved scalability. Memcached did not scale well even natively because of large global locks.</li>
+              <li><strong>Checkpointing and failover:</strong> checkpointing caused a roughly two-second throughput dip; after a primary failure the new primary took over after about five seconds, and a restarted replica rejoined with a roughly thirty-second slowdown under aggressive flow control.</li>
             </ul>
           </section>
 
           <section id="relationships" class="project-section">
             <h2>Relationship to Other Approaches</h2>
-            <p>Parallel Paxos is closely related to Eve, an execute-verify system for multi-core replication. Eve groups requests into mostly non-conflicting batches, executes replicas independently, and compares marked application state to detect divergence; it rolls back and re-executes serially when divergence is found.</p>
-            <p>Parallel Paxos instead uses an execute-agree-follow model. Replicas do not execute independently: they agree on the non-deterministic decisions captured in traces and replay them. Its correctness depends on capturing all sources of non-determinism, while Eve's depends on accurately marking and comparing state. A full-machine rollback is sufficient in Parallel Paxos because rollback is needed only when a primary is falsely suspected and replaced.</p>
-            <p>The work also builds on earlier observations about partial-order consensus, such as Generalized Paxos, and on record-and-replay systems such as R2 and Respec. Deterministic execution approaches address the same tension by constraining how concurrent programs run; Parallel Paxos preserves the application's existing synchronization primitives and lock granularity.</p>
+            <p>Parallel Paxos is closest to Eve, an execute-verify system for multi-core replication. Eve groups requests into mostly non-conflicting batches, executes replicas independently, and compares marked application state to detect divergence; divergence triggers rollback and serial re-execution. Parallel Paxos uses execute-agree-follow instead: replicas agree on the non-deterministic decisions recorded in traces and replay them. Its correctness depends on capturing all non-determinism, while Eve's depends on accurately marking and comparing state; full-machine rollback suffices for Parallel Paxos because rollback is needed only when a primary is falsely suspected.</p>
+            <p>The work builds on observations about partial-order consensus, such as Generalized Paxos, and on record-and-replay systems such as R2 and Respec. Deterministic execution approaches constrain how concurrent programs run; Parallel Paxos preserves the application's existing synchronization primitives and lock granularity.</p>
           </section>
 
           <section id="contributions" class="project-section">
             <h2>Key Contributions</h2>
-            <p>The work can be understood through four connected ideas.</p>
-
-            <h3>1. The execute-agree-follow replication model</h3>
-            <p>Separating execution from agreement lets a primary run requests concurrently before consensus while secondary replicas reach the same consistent state through replay.</p>
-
-            <h3>2. Consensus on partial-order traces</h3>
-            <p>Replicas agree on sequences of growing, partially ordered traces rather than on totally ordered requests, removing total ordering as a requirement for consistency.</p>
-
-            <h3>3. Practical record and replay for concurrent servers</h3>
-            <p>Wrapped synchronization primitives, causal-edge reduction, faithful resource replay, and mode switching make record and replay viable for online, hybrid, multi-core execution.</p>
-
-            <h3>4. Preserving application parallelism</h3>
-            <p>By respecting the application's own lock granularity and causal dependencies, the framework scales with multi-core hardware while preserving strong consistency.</p>
+            <ul>
+              <li><strong>Execute-agree-follow replication:</strong> decouples concurrent primary execution from consensus and replay on secondary replicas.</li>
+              <li><strong>Consensus on partial-order traces:</strong> removes total request ordering as a requirement for consistency.</li>
+              <li><strong>Online record and replay for concurrent servers:</strong> wrapped primitives, causal-edge reduction, faithful resource replay, and mode switching make replay practical for multi-core services.</li>
+              <li><strong>Preserved application parallelism:</strong> respects existing lock granularity and causal dependencies, scaling with multi-core hardware while preserving strong consistency.</li>
+            </ul>
           </section>
 
           <section id="context" class="project-section">
             <h2>Research Context</h2>
-            <p>Parallel Paxos was developed by researchers at Microsoft Research and Carnegie Mellon University and published at EuroSys 2014.</p>
-            <p>The work grew out of a practical systems question: how to replicate multi-threaded server applications that already rely on multiple cores and fine-grained locks.</p>
-            <p>It was not originally designed as an implementation of a general theory. Its design evolved around a concrete tension between state-machine replication and the concurrency of multi-core servers.</p>
-            <p>One architectural observation was that consensus does not require every replica to execute requests in the same total order; replicas need only make the same non-deterministic decisions and respect the same causal dependencies.</p>
-            <p>This experience is part of the broader research journey behind <a href="../../#perspective">Second-Order Scaling</a>.</p>
+            <p>Parallel Paxos (Rex) emerged from a fundamental tension in replicated systems: how to preserve consistency without sacrificing the parallelism available in modern multicore processors.</p>
+            <p>Traditional state-machine replication relies on total ordering to make concurrent execution deterministic across replicas. Parallel Paxos explored a different approach: explicitly representing the causal dependencies that must be preserved, while allowing independent operations to execute in parallel.</p>
+            <p>This work reflects a broader systems-design question: are the constraints imposed by a computational model truly necessary for correctness, or are they stronger than the system actually requires?</p>
+            <p>By making execution dependencies explicit, Parallel Paxos demonstrated how a more precise computational structure could preserve consistency while exposing greater parallelism.</p>
+            <p>In retrospect, this is closely related to a question that motivates <a href="../../#perspective">Second-Order Scaling</a>: how can we understand, derive, and organize the structures governing computation, rather than simply scaling systems built upon existing abstractions?</p>
+            <p>Parallel Paxos was not developed as an implementation of this broader research perspective. It is one of the earlier experiences that helped shape the questions behind it.</p>
           </section>
 
           <section id="resources" class="project-section">
