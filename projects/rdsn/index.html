@@ -73,7 +73,6 @@
             <li><a href="#insight">Key insight</a></li>
             <li><a href="#architecture">Architecture</a></li>
             <li><a href="#tooling">First-class tooling</a></li>
-            <li><a href="#enables">What it enables</a></li>
             <li><a href="#adoption">Deployment and adoption</a></li>
             <li><a href="#contributions">Key contributions</a></li>
             <li><a href="#context">Research context</a></li>
@@ -85,57 +84,38 @@
         <article class="project-body">
           <section id="overview" class="project-section">
             <h2>Overview</h2>
-            <p>Distributed systems are difficult to make reliable not simply because their components are complex, but because their interactions are difficult to understand and control.</p>
-            <p>Applications, distributed frameworks, development tools, and runtime infrastructure each introduce their own assumptions about execution, dependencies, failures, and resources. When these mechanisms evolve independently, their interactions can produce unexpected behavior. A locally correct recovery mechanism, for example, may amplify a failure through resource contention elsewhere in the system.</p>
-            <p>rDSN (Robust Distributed System Nucleus) explores a different architectural approach: make these interactions explicit and provide a common foundation through which system components and tools can work together.</p>
-            <p>At its core, rDSN is a <strong>task-centric microkernel</strong>. Applications, distributed frameworks, tools, and local runtime providers interact through well-defined APIs and kernel-mediated execution mechanisms. This creates a common execution model in which dependencies and nondeterministic behaviors can be observed and manipulated.</p>
-            <p>The goal is not merely to provide reusable distributed-system components. It is to make distributed systems more understandable, testable, and controllable throughout their development and operation.</p>
+            <p>Distributed systems are difficult to make reliable not only because their components are complex, but because their interactions are difficult to understand and control.</p>
+            <p>Applications, distributed frameworks, development tools, and runtime infrastructure each introduce their own assumptions about execution, dependencies, failures, and resources. When these mechanisms evolve independently, their interactions can produce unexpected behavior; a locally correct recovery mechanism, for example, may amplify a failure through resource contention elsewhere in the system.</p>
+            <p>rDSN (Robust Distributed System Nucleus) explores a different architectural approach: make these interactions explicit through a <strong>task-centric microkernel</strong> and a common execution model in which dependencies and nondeterministic behaviors can be observed and manipulated. Applications, distributed frameworks, tools, and local runtime providers interact through well-defined APIs and kernel-mediated execution mechanisms rather than arbitrary dependencies, making distributed systems more understandable, testable, and controllable throughout their development and operation.</p>
             <p>Originally developed at Microsoft Research Asia, rDSN was designed for practical cloud-service development and subsequently released as open source. Its architecture and components have been used in production environments, including Microsoft Bing, Microsoft Office, Xiaomi, and Ant Group.</p>
           </section>
 
           <section id="problem" class="project-section">
             <h2>The Problem: Distributed Systems as Black Boxes</h2>
-            <p>Over time, production distributed systems accumulate mechanisms for improving reliability:</p>
-            <ul>
-              <li>Replication and failover.</li>
-              <li>Failure detection and recovery.</li>
-              <li>Testing and debugging.</li>
-              <li>Logging, tracing, and monitoring.</li>
-              <li>Performance analysis and resource management.</li>
-            </ul>
-            <p>Each mechanism addresses a real engineering problem. Yet integrating them into a reliable system remains difficult.</p>
+            <p>Production distributed systems accumulate mechanisms for improving reliability: replication and failover, failure detection and recovery, testing and debugging, logging, tracing, and monitoring, and performance analysis and resource management. Each mechanism addresses a real engineering problem, yet integrating them into a reliable system remains difficult.</p>
             <p>The underlying problem is often not a lack of individual mechanisms, but the absence of explicit contracts governing how they interact.</p>
 
             <h3>Implicit Dependencies</h3>
-            <p>Applications and frameworks rely on assumptions about message ordering, scheduling, resource availability, timing, and failure behavior. These assumptions are often implicit and distributed across components.</p>
-            <p>As a result, dependencies are difficult to identify completely, and changes in one component can introduce unexpected interference elsewhere.</p>
+            <p>Applications and frameworks rely on assumptions about message ordering, scheduling, resource availability, timing, and failure behavior. These assumptions are often implicit and distributed across components, making dependencies difficult to identify completely and allowing changes in one component to introduce unexpected interference elsewhere.</p>
 
             <h3>Local Decisions, Global Consequences</h3>
-            <p>A mechanism that is locally correct may undermine system-level reliability.</p>
-            <p>For example, automated failure recovery can amplify an initial failure when multiple replicas compete for shared resources or when failure detection interacts with scheduling delays.</p>
-            <p>Improving individual components is therefore insufficient. Reliability requires understanding how their decisions interact across the system.</p>
+            <p>A mechanism that is locally correct may undermine system-level reliability; automated failure recovery, for example, can amplify an initial failure when replicas compete for shared resources or when failure detection interacts with scheduling delays. Improving individual components is therefore insufficient.</p>
 
             <h3>Tooling as an Afterthought</h3>
-            <p>Testing, debugging, and post-mortem analysis often depend on additional instrumentation introduced after the system has been built.</p>
-            <p>Such instrumentation is difficult to make complete, can introduce its own assumptions, and may become fragile as the system evolves.</p>
-            <p>Different tools also need to reconstruct and interpret execution behavior independently, making it difficult to combine testing, replay, fault injection, and diagnosis.</p>
+            <p>Testing, debugging, and post-mortem analysis often depend on instrumentation added after a system is built. Such instrumentation is difficult to make complete, can introduce its own assumptions, and may become fragile as the system evolves; different tools also reconstruct execution behavior independently, making it difficult to combine testing, replay, fault injection, and diagnosis.</p>
 
             <p class="project-callout">The central challenge was to make dependencies, nondeterminism, and interference explicit enough that both system components and engineering tools could reason about them through a common foundation.</p>
           </section>
 
           <section id="insight" class="project-section">
             <h2>Key Insight: Make Execution Explicit</h2>
-            <p>rDSN approaches this problem by introducing a common execution abstraction and placing a microkernel at the boundary through which system interactions are mediated.</p>
-            <p>Rather than allowing applications, frameworks, tools, and local runtime libraries to interact through arbitrary dependencies, rDSN establishes explicit interfaces and a shared execution model.</p>
-
-            <p>This architecture has three important properties:</p>
+            <p>rDSN introduces a common execution abstraction and places a microkernel at the boundary through which system interactions are mediated. Rather than allowing applications, frameworks, tools, and local runtime libraries to interact through arbitrary dependencies, it establishes explicit interfaces and a shared execution model with three important properties:</p>
             <ol class="project-principles">
               <li><strong>Explicit contracts</strong> — System interactions are expressed through defined APIs rather than hidden dependencies.</li>
               <li><strong>Mediated execution</strong> — Nondeterministic operations and resource interactions pass through kernel-provided mechanisms.</li>
               <li><strong>Native tooling support</strong> — Tools can observe and manipulate execution through the same interfaces used by the system itself.</li>
             </ol>
             <p>The task becomes the central unit through which execution, dependencies, and tool interactions are represented.</p>
-            <p>This provides a common foundation for both building distributed services and understanding their behavior.</p>
           </section>
 
           <section id="architecture" class="project-section">
@@ -148,31 +128,19 @@
             </figure>
 
             <h3>1. Task Microkernel</h3>
-            <p>The kernel provides the common execution foundation.</p>
-            <p>Its task-centric, event-driven execution model represents asynchronous operations as tasks and manages their execution through configurable task queues and thread pools.</p>
-            <p>The kernel exposes several categories of interfaces:</p>
+            <p>The kernel provides a task-centric, event-driven execution model: asynchronous operations are represented as tasks and managed through configurable task queues and thread pools. It exposes three categories of interfaces:</p>
             <ul>
               <li><strong>Service API:</strong> RPC, task execution, asynchronous I/O, synchronization, and environment-related operations.</li>
               <li><strong>Tool API:</strong> Hooks and extensions through which tools can observe and manipulate execution.</li>
               <li><strong>Component Providers:</strong> Pluggable implementations of networking, disk operations, task queues, locks, timers, logging, and other runtime resources.</li>
             </ul>
-            <p>The key architectural constraint is that system interactions should pass through these explicit interfaces rather than bypassing the kernel through hidden dependencies.</p>
+            <p>The key architectural constraint is that system interactions pass through these explicit interfaces rather than bypassing the kernel through hidden dependencies.</p>
 
             <h3>2. Service Frameworks</h3>
-            <p>Built on the task kernel, service frameworks turn individual application components into scalable and reliable distributed services.</p>
-            <p>The framework supports both stateless and stateful applications.</p>
-            <p>For stateless services, it provides capabilities such as:</p>
+            <p>Built on the task kernel, service frameworks turn individual application components into scalable and reliable distributed services for both stateless and stateful applications:</p>
             <ul>
-              <li>Request dispatch and failover.</li>
-              <li>Service membership and failure detection.</li>
-              <li>Load balancing and machine-pool management.</li>
-            </ul>
-            <p>For stateful services, it supports:</p>
-            <ul>
-              <li>Replication.</li>
-              <li>Partitioning.</li>
-              <li>State recovery.</li>
-              <li>Distributed service membership and failover.</li>
+              <li><strong>Stateless services:</strong> Request dispatch and failover, service membership and failure detection, load balancing, and machine-pool management.</li>
+              <li><strong>Stateful services:</strong> Replication, partitioning, state recovery, and distributed service membership and failover.</li>
             </ul>
             <p>These capabilities allow applications to reuse common distributed-system mechanisms instead of implementing them independently.</p>
 
@@ -182,9 +150,7 @@
             </figure>
 
             <h3>3. Cross-Service Composition</h3>
-            <p>The original rDSN design also explored a higher-level layer for composing multiple services into end-to-end workflows.</p>
-            <p>The proposed Tron layer uses declarative service composition to express dependencies and control flow across services.</p>
-            <p>This provides a basis for reasoning about cross-service execution, parallelism, asynchronous updates, consistency, and latency optimization.</p>
+            <p>The original rDSN design also explored a higher-level Tron layer for composing multiple services into end-to-end workflows. It uses declarative service composition to express dependencies and control flow across services, providing a basis for reasoning about cross-service execution, parallelism, asynchronous updates, consistency, and latency optimization.</p>
 
             <figure class="project-figure project-figure--compact">
               <img src="figures/rdsn-layer3.jpg" width="400" height="371" alt="Diagram of declarative cross-service composition showing a workflow controller coordinating services S1 through S5, Service 2, and an asynchronous task queue." loading="lazy" decoding="async">
@@ -196,8 +162,7 @@
 
           <section id="tooling" class="project-section">
             <h2>First-Class Tooling</h2>
-            <p>A defining feature of rDSN is that tools are part of the architecture, not external utilities attached after implementation.</p>
-            <p>The Tool API provides a dedicated mechanism for observing and manipulating execution.</p>
+            <p>A defining feature of rDSN is that tools are part of the architecture, not external utilities attached after implementation. The Tool API provides a dedicated mechanism for observing and manipulating execution.</p>
 
             <figure class="project-figure">
               <img src="figures/rdsn-layer1.jpg" width="790" height="395" alt="Stacked rDSN architecture diagram showing applications above the Service API, core, and Tool API, with tools and runtime providers below, alongside a circular engineering lifecycle connecting Program, Test, Debug, Deploy, and Operate." loading="lazy" decoding="async">
@@ -205,9 +170,7 @@
             </figure>
 
             <h3>Task Aspects and Join Points</h3>
-            <p>The kernel exposes join points around task interactions and environment operations.</p>
-            <p>Tools can use these hooks to observe execution events, extend execution state, and intervene in selected operations without modifying application or framework code.</p>
-            <p>The tooling model supports three levels of capability:</p>
+            <p>The kernel exposes join points around task interactions and environment operations. Tools use these hooks to observe execution events, extend execution state, and intervene in selected operations without modifying application or framework code. The tooling model supports three levels of capability:</p>
             <ul>
               <li><strong>Monitor:</strong> Observe execution and collect information.</li>
               <li><strong>Taint:</strong> Propagate additional information across execution interactions.</li>
@@ -215,10 +178,7 @@
             </ul>
 
             <h3>Tools and Toollets</h3>
-            <p>rDSN distinguishes between two kinds of pluggable tooling components.</p>
-            <p><strong>Tools</strong> provide alternative execution environments, such as native execution or emulated execution.</p>
-            <p><strong>Toollets</strong> provide composable extensions, such as tracing, profiling, and fault injection.</p>
-            <p>This distinction allows multiple toollets to operate over a shared execution model while the underlying execution environment can be replaced when needed.</p>
+            <p><strong>Tools</strong> provide alternative execution environments, such as native or emulated execution. <strong>Toollets</strong> provide composable extensions, such as tracing, profiling, and fault injection. Multiple toollets can operate over a shared execution model while the underlying execution environment is replaced when needed.</p>
 
             <h3>From Execution Control to Testing and Diagnosis</h3>
             <p>This architecture enables several important capabilities:</p>
@@ -230,61 +190,31 @@
               <li><strong>Global state inspection:</strong> Inspect system state under controlled execution.</li>
               <li><strong>Progressive complexity analysis:</strong> Gradually vary system size, resource allocation, and failure conditions to investigate correctness and performance.</li>
             </ul>
-            <p>Crucially, these tools operate through the kernel's interfaces, without requiring changes to upper-layer applications and frameworks.</p>
-            <p>This is what makes tooling support an architectural property rather than an independent collection of utilities.</p>
+            <p>These tools operate through the kernel's interfaces without requiring changes to upper-layer applications and frameworks, making tooling support an architectural property rather than an independent collection of utilities.</p>
           </section>
 
-          <section id="enables" class="project-section">
-            <h2>What the Architecture Enables</h2>
-            <p>The combination of a task microkernel, service frameworks, and integrated tooling supports several development scenarios.</p>
-
-            <h3>From Local Components to Distributed Services</h3>
-            <p>Existing application components can be hosted within rDSN's service model and extended with replication, partitioning, failover, and membership management.</p>
-
-            <h3>Alternative Execution Environments</h3>
-            <p>Applications can run against different runtime providers, including emulated environments used for testing and controlled execution.</p>
-
-            <h3>Reusable Reliability Tools</h3>
-            <p>Testing, tracing, replay, profiling, and fault injection can be developed as independent components and applied through shared execution interfaces.</p>
-
-            <h3>Integration with Existing Systems</h3>
-            <p>The framework was designed to accommodate existing components and environments.</p>
-            <p>The original project introduction documents integration with Xiaomi's cluster-management infrastructure, reuse of existing logging and performance-counter systems, and interoperability with legacy Java programs through customized Thrift message parsing and encoding support.</p>
-            <p>These examples illustrate an important design goal: introducing a common architectural foundation without requiring every existing component to be rewritten.</p>
-          </section>
 
           <section id="adoption" class="project-section">
             <h2>Deployment and Adoption</h2>
-            <p>rDSN was developed at Microsoft Research Asia for practical cloud-service development and was subsequently open-sourced.</p>
-            <p>rDSN has been used in production environments across several organizations:</p>
+            <p>rDSN was developed at Microsoft Research Asia for practical cloud-service development and was subsequently open-sourced. It has been used in production environments across several organizations:</p>
             <ul>
               <li><strong>Microsoft:</strong> Distributed service infrastructure in Microsoft Bing and Microsoft Office.</li>
               <li><strong>Xiaomi:</strong> Stateful service frameworks with RocksDB, further developed and promoted as part of Apache Pegasus.</li>
               <li><strong>Ant Group:</strong> Runtime for the ARCoS project, which will be introduced separately on this site.</li>
             </ul>
             <p>In the Xiaomi adoption example, the project introduction describes using RocksDB with rDSN's stateful service framework as an alternative to existing HBase/Redis clusters, citing differences in latency behavior, recovery, consistency, and reconfiguration support.</p>
-            <p>The original project materials also document integration with existing cluster-management, logging, and monitoring infrastructure, and interoperability with legacy Java programs through customized Thrift message parsing and encoding support.</p>
-            <p>The framework was designed to support both new distributed applications and the gradual integration of existing systems.</p>
+            <p>The original project materials also document integration with existing cluster-management, logging, and monitoring infrastructure, and interoperability with legacy Java programs through customized Thrift message parsing and encoding support. The framework was designed to support both new distributed applications and the gradual integration of existing systems without requiring every existing component to be rewritten.</p>
             <p>Its open-source release made the architecture, implementation, documentation, and examples available beyond its original development environment.</p>
           </section>
 
           <section id="contributions" class="project-section">
             <h2>Key Contributions</h2>
-            <p>rDSN's contributions can be understood through four connected architectural ideas.</p>
-
-            <h3>1. A task-centric microkernel for distributed infrastructure</h3>
-            <p>A common execution abstraction and explicit kernel boundary provide a foundation for coordinating applications, frameworks, tools, and runtime resources.</p>
-
-            <h3>2. Explicit mediation of dependencies and nondeterminism</h3>
-            <p>System interactions are exposed through well-defined APIs and kernel mechanisms, making execution dependencies more accessible to analysis and control.</p>
-
-            <h3>3. Native and composable tooling</h3>
-            <p>Testing, debugging, replay, model checking, tracing, and fault injection become first-class capabilities built on the same execution model as the applications they analyze.</p>
-
-            <h3>4. Reusable distributed-service frameworks</h3>
-            <p>Common mechanisms for scale-out, replication, partitioning, and failover can be applied across different application scenarios.</p>
-
-            <p>Together, these ideas address a recurring problem in distributed-system engineering: independently developed mechanisms must not only be reusable, but must also share enough execution semantics to work together reliably.</p>
+            <ul>
+              <li><strong>A task-centric microkernel for distributed infrastructure:</strong> a common execution abstraction and explicit kernel boundary coordinate applications, frameworks, tools, and runtime resources.</li>
+              <li><strong>Explicit mediation of dependencies and nondeterminism:</strong> system interactions are exposed through well-defined APIs and kernel mechanisms, making execution dependencies accessible to analysis and control.</li>
+              <li><strong>Native and composable tooling:</strong> testing, debugging, replay, model checking, tracing, and fault injection become first-class capabilities built on the same execution model as the applications they analyze.</li>
+              <li><strong>Reusable distributed-service frameworks:</strong> common mechanisms for scale-out, replication, partitioning, and failover apply across different application scenarios.</li>
+            </ul>
           </section>
 
           <section id="context" class="project-section">
