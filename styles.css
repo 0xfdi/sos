@@ -1514,8 +1514,9 @@ svg {
     width: 100%;
     margin-top: 10px;
     padding-block: 8px;
-    justify-content: space-between;
-    gap: 12px;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    gap: 2px 12px;
     border-top: 1px solid var(--line);
   }
 
