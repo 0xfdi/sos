@@ -54,7 +54,7 @@
               <span>Second Order</span>
               <span class="hero-title-accent">Scaling<span class="title-stop">.</span></span>
             </h1>
-            <p class="hero-summary">Building computational systems that grow in capability without losing coherence.</p>
+            <p class="hero-summary">Understanding and building computational systems that grow in capability without losing coherence.</p>
             <div class="hero-actions">
               <a class="primary-link" href="#research-map">Explore the research map <span aria-hidden="true">↘</span></a>
               <a class="quiet-link" href="#perspective">Start with the idea <span aria-hidden="true">→</span></a>
@@ -119,7 +119,7 @@
               <h2 id="perspective-title">As computational systems become more capable and interconnected, how can we improve our ability to understand and build them?</h2>
             </div>
             <div class="intro-copy">
-              <p>More powerful models, more agents, more tools, and more connected systems are creating new forms of computational complexity.</p>
+              <p>More models, more agents, more tools, and more connected systems are creating new forms of computational complexity.</p>
               <p>These systems span multiple levels of computation—from neural network architectures and data-processing structures to distributed systems and agentic systems.</p>
               <p>The challenge is no longer only to build better components. It is to understand how computational structures are organized, how they interact, and how their capabilities can grow without losing coherence.</p>
               <p>Second-Order Scaling studies this challenge: how to scale not only what computational systems can do, but also our ability to reason about, construct, and guide the systems themselves.</p>
@@ -203,8 +203,8 @@
                 <span class="wall-number">01</span>
               </div>
               <h3>Exploration Wall</h3>
-              <p class="wall-question">The growing cost of discovering, understanding, and evaluating valuable computational structures.</p>
-              <p>As the space of possible architectures, execution paths, information interactions, and collaboration patterns expands, discovering and evaluating valuable structures becomes increasingly difficult.</p>
+              <p class="wall-question">The growing cost of discovering and evaluating useful computational structures.</p>
+              <p>As architectures, execution paths, and interactions multiply, finding valuable structures becomes harder.</p>
             </article>
 
             <article class="wall-card coordination-card">
@@ -212,8 +212,8 @@
                 <span class="wall-number">02</span>
               </div>
               <h3>Coordination Wall</h3>
-              <p class="wall-question">The growing cost of maintaining coherence across interacting computational structures as they compose and evolve.</p>
-              <p>Locally valid components do not necessarily form a globally coherent system. Dependencies, shared state, semantic assumptions, resource constraints, and changing lifecycles create conflicts across interacting structures.</p>
+              <p class="wall-question">The growing cost of maintaining coherence as structures compose and evolve.</p>
+              <p>Locally valid components can conflict through dependencies, shared state, semantics, resources, and lifecycles.</p>
             </article>
           </div>
 
@@ -293,7 +293,6 @@
             <div class="intro-copy">
               <p>Six technical domains connect the research program to concrete projects, methods, and contributions.</p>
               <p>Together, they trace a research evolution over the past two decades: from tools that make computational structures observable and transformable, to systems that embed control and coordination, to the semantics of increasingly complex data, models, and interactions, and toward systems that continuously explore, evaluate, and improve themselves.</p>
-              <p>The projects currently listed in Tools &amp; Engineering, Distributed Systems, and Big Data were completed before Second-Order Scaling took shape; those currently listed in Model Architectures, Agent Systems, and Evolutionary Systems are pursued after it. These are historical notes about the listed projects, not fixed boundaries between domains.</p>
             </div>
           </header>
 
@@ -313,7 +312,7 @@
               <p class="domain-question">How can we monitor, control, and reason about concurrent and distributed systems to facilitate problem detection and root cause analysis?</p>
               <div class="domain-projects">
                 <span class="domain-projects-label">Representative Projects</span>
-                <p>R2 · D3S · MoDist · WiDS3 · G2</p>
+                <p>R2 · D3S · MoDist · WiDS3 · G2 · SWE<sup title="Pursued after Second-Order Scaling took shape">†</sup></p>
               </div>
             </article>
 
@@ -335,7 +334,7 @@
               <p class="domain-question">How can we build and compose distributed applications, frameworks, tools, and runtimes so that they can be developed independently yet work together coherently?</p>
               <div class="domain-projects">
                 <span class="domain-projects-label">Representative Projects</span>
-                <p><a href="projects/rdsn/">rDSN</a> · ARCoS · SWE</p>
+                <p><a href="projects/rdsn/">rDSN</a> · ARCoS</p>
               </div>
             </article>
 
@@ -385,7 +384,7 @@
               <p class="domain-question">How can we design better Transformer architectures by rethinking how knowledge is represented, information is exchanged, and computation is organized?</p>
               <div class="domain-projects">
                 <span class="domain-projects-label">Representative Projects</span>
-                <p>GCA · DyKRFormer</p>
+                <p>DyKRFormer<sup title="Pursued after Second-Order Scaling took shape">†</sup> · GCA<sup title="Pursued after Second-Order Scaling took shape">†</sup></p>
               </div>
             </article>
 
@@ -404,7 +403,7 @@
               <p class="domain-question">How can we build agent systems where autonomous agents can discover one another, form dynamic collaborations, and coordinate their information, actions, and shared objectives?</p>
               <div class="domain-projects">
                 <span class="domain-projects-label">Representative Projects</span>
-                <p>Avernet</p>
+                <p>Avernet<sup title="Pursued after Second-Order Scaling took shape">†</sup></p>
               </div>
             </article>
 
@@ -420,11 +419,11 @@
               <p class="domain-question">How can computational structures be derived, composed, and evolved across multiple scales while preserving verifiable properties?</p>
               <div class="domain-projects">
                 <span class="domain-projects-label">Representative Projects</span>
-                <p>LOOM</p>
+                <p>LOOM<sup title="Pursued after Second-Order Scaling took shape">†</sup> · Cohere<sup title="Pursued after Second-Order Scaling took shape">†</sup></p>
               </div>
             </article>
           </div>
-          <p class="domain-footnote">Project profiles are added incrementally.</p>
+          <p class="domain-footnote">† Pursued after Second-Order Scaling took shape. Project profiles are added incrementally.</p>
         </div>
       </section>
 
@@ -436,8 +435,7 @@
               <h2 id="bridge-title">From Diverse Problems to a Unifying Perspective.</h2>
             </div>
             <div class="intro-copy">
-              <p>Across different layers of computation, our research has explored how systems can be observed, composed, optimized, and organized—from distributed runtimes and data applications to model architectures and autonomous agents.</p>
-              <p>These explorations reveal recurring challenges around computational structure, information sharing, coordination, and evolution. Second-Order Scaling provides a unifying perspective on these challenges, and motivates our ongoing investigation into how computational structures can scale in capability while preserving coherence.</p>
+              <p>Earlier projects recovered, organized, and derived different kinds of relations; later projects extend these insights toward computational interaction, collaboration, and evolution. SOS connects these experiences into a shared scaling challenge, while computational structure makes their relational focus explicit. This is a retrospective interpretation, not a claim that earlier projects used the framework.</p>
             </div>
           </header>
         </div>
