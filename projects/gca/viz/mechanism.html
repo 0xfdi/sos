@@ -1324,7 +1324,9 @@ textarea.form-control { resize: vertical; font-family: ui-monospace, monospace; 
         "Positional encoding, biases, dropout, embeddings and vocabulary head are omitted."
       ],
       "order": 0,
-      "settings": {},
+      "settings": {
+        "slots.K.temperature": 1
+      },
       "paperId": "transformer",
       "paperTitle": "Attention Is All You Need",
       "authors": "Vaswani et al.",
@@ -1416,22 +1418,26 @@ textarea.form-control { resize: vertical; font-family: ui-monospace, monospace; 
       "url": "https://arxiv.org/abs/2004.05150"
     },
     {
-      "id": "longformer-causal",
-      "name": "Longformer · causal shared-projection variant",
-      "variantName": "Causal local/global",
+      "id": "longformer-qkv",
+      "name": "Longformer · local/global QKV",
       "family": "Sparse topology",
       "zoo": [
         "LongformerQKVAttentionAligned"
       ],
-      "fidelity": "variant",
-      "focus": "C · local + global",
-      "scope": "Causal radius-one attention plus token 0 as a global candidate. Global queries still obey causality.",
+      "fidelity": "aligned",
+      "alignmentScope": "formula",
+      "focus": "C · query-selected local/global QKV",
+      "scope": "Bidirectional radius-one local/global attention with separate affine local and global Q/K/V maps selected by query position; non-global queries use local maps even when reading token 0.",
       "omissions": [
-        "Causality and one shared projection path differ from the source bidirectional local/global mechanism.",
-        "Window size is reduced for visibility."
+        "Window and sequence sizes are reduced for visibility; the complete RoBERTa/Longformer model and training are omitted.",
+        "Inference attention omits dropout; learned affine biases are fixed at zero in the browser's editable matrix representation."
       ],
       "settings": {
-        "slots.C.mask": "causal_window_global"
+        "model.norm": "none",
+        "slots.C.mask": "longformer",
+        "slots.C.longformerQKV": true,
+        "slots.C.globalIds": "0",
+        "slots.C.window": 1
       },
       "order": 40,
       "paperId": "longformer",
@@ -1535,22 +1541,26 @@ textarea.form-control { resize: vertical; font-family: ui-monospace, monospace; 
       "url": "https://arxiv.org/abs/2406.10774"
     },
     {
-      "id": "streamingllm-variant",
-      "name": "StreamingLLM · sink-mask variant",
+      "id": "streamingllm",
+      "name": "StreamingLLM · sink + recent cache",
       "family": "Cache-inspired masks",
       "zoo": [
         "StreamingLLMAttentionAligned"
       ],
-      "fidelity": "variant",
-      "focus": "C · sink + recent mask",
-      "scope": "Every query sees token 0 and its three most recent causal tokens, including itself.",
+      "fidelity": "aligned",
+      "alignmentScope": "topology",
+      "focus": "C · sink + recent cache lifecycle",
+      "scope": "Two initial sink positions plus a three-token recent cache survive each eviction; every query reads the currently retained cache before the next eviction.",
       "omissions": [
-        "The Python zoo includes a cache-retention protocol; this visualization evaluates a static mask with all candidates resident.",
-        "No KV eviction lifecycle, streaming decode or source checkpoint is reproduced."
+        "Sink and recent budgets are reduced for display; the cache topology and retention lifecycle remain those of the aligned component.",
+        "No source checkpoint, rolling positional shift or complete streaming generation runtime is reproduced."
       ],
       "settings": {
-        "slots.C.mask": "causal_window_global",
-        "slots.C.window": 2
+        "model.tokens": 8,
+        "slots.C.mask": "cache",
+        "slots.C.cache": "streaming",
+        "slots.C.cacheRecent": 3,
+        "slots.C.cacheCapacity": 5
       },
       "order": 60,
       "paperId": "streamingllm",
@@ -1566,18 +1576,18 @@ textarea.form-control { resize: vertical; font-family: ui-monospace, monospace; 
       "zoo": [
         "HeavyHitterAttentionAligned"
       ],
-      "fidelity": "variant",
-      "variantName": "Shared-mask H2O",
+      "fidelity": "aligned",
+      "alignmentScope": "component",
       "focus": "C · accumulated importance retention",
-      "scope": "Accumulated attention importance with one recent entry and one heavy-hitter retained (K = 1, capacity 2) across five causal queries; evicted positions are blocked in later queries.",
+      "scope": "Per-head accumulated attention importance with one recent entry and one heavy-hitter retained (K = 1, capacity 2) across five causal queries; each head blocks its own evicted positions in later queries.",
       "omissions": [
-        "Retention uses one shared mask averaged across heads rather than per-head cache validity.",
         "K is reduced to one (capacity two); source cache budgets, projections, FP8 and training are omitted.",
-        "Importance accumulates the explorer's softmax coefficients on the current retained cache."
+        "Importance accumulates the explorer's softmax coefficients on each head's current retained cache; this is the scoped cache component, not a complete generation runtime."
       ],
       "settings": {
         "model.norm": "rms",
         "model.tokens": 5,
+        "model.heads": 2,
         "slots.C.mask": "cache",
         "slots.C.cache": "h2o",
         "slots.C.cacheRecent": 1,
@@ -1599,18 +1609,18 @@ textarea.form-control { resize: vertical; font-family: ui-monospace, monospace; 
       "zoo": [
         "SnapshotKVAttentionAligned"
       ],
-      "fidelity": "variant",
-      "variantName": "Shared-mask SnapKV",
+      "fidelity": "aligned",
+      "alignmentScope": "component",
       "focus": "C · pooled prefix retention",
-      "scope": "Observation-window voting from the last query sums prefix attention, applies zero-padded average pooling, and retains one prefix entry beside the observation window (capacity 2).",
+      "scope": "Per-head observation-window voting sums prefix attention, applies zero-padded average pooling, and retains one prefix entry beside the observation window (capacity 2).",
       "omissions": [
-        "Votes and retained positions use one mask averaged across heads rather than per-head cache validity.",
         "Observation window is one query, capacity two and pooling kernel three; prompt prefill and decoding phases are collapsed into sequential queries.",
         "Pooling uses the explorer's causal attention coefficients; training and the source model are omitted."
       ],
       "settings": {
         "model.norm": "rms",
         "model.tokens": 5,
+        "model.heads": 2,
         "slots.C.mask": "cache",
         "slots.C.cache": "snapkv",
         "slots.C.cacheObservation": 1,
@@ -2102,24 +2112,27 @@ textarea.form-control { resize: vertical; font-family: ui-monospace, monospace; 
       "url": "https://arxiv.org/abs/1907.01470"
     },
     {
-      "id": "persistent-ffn-variant",
-      "name": "Persistent memory · fixed-entry FFN variant",
+      "id": "persistent-ffn",
+      "name": "Persistent memory · FF-attn",
       "family": "Knowledge coefficients",
       "zoo": [
         "PersistentMemoryFFNAligned"
       ],
-      "fidelity": "variant",
-      "focus": "K · fixed addresses",
-      "scope": "A fixed address list selects the first four of eight knowledge entries for a ReLU FFN coefficient.",
+      "fidelity": "aligned",
+      "alignmentScope": "formula",
+      "focus": "K · bias-free softmax FF-attn",
+      "scope": "Raw input attends over every independent memory key with unscaled logits, then combines the independent memory values by softmax.",
       "omissions": [
-        "The source uses persistent rows in self-attention, not this transport into the K channel.",
-        "The fixed address count is reduced for display; no combined token-plus-memory softmax is represented."
+        "The memory is reduced to eight entries and one head; training and the complete persistence model are omitted.",
+        "This covers the separate FF-attn formula of Section 4.1 Eq. 9, not the persistent self-attention equations shown by the companion preset."
       ],
       "settings": {
-        "slots.K.propose": "constant",
-        "slots.K.select": "topk",
-        "slots.K.topk": 4,
-        "slots.K.constantIds": "0,1,2,3"
+        "slots.K.mask": "full",
+        "slots.K.propose": "none",
+        "slots.K.select": "all",
+        "slots.K.signal": "exp",
+        "slots.K.temperature": 0.5,
+        "slots.K.weight": "l1"
       },
       "order": 170,
       "paperId": "persistent-memory",
@@ -2217,7 +2230,8 @@ textarea.form-control { resize: vertical; font-family: ui-monospace, monospace; 
       "settings": {
         "slots.K.propose": "group",
         "slots.K.select": "group",
-        "slots.K.topk": 2
+        "slots.K.topk": 2,
+        "slots.K.temperature": 1
       },
       "order": 180,
       "paperId": "sparsely-gated-moe",
@@ -2306,6 +2320,7 @@ textarea.form-control { resize: vertical; font-family: ui-monospace, monospace; 
         "slots.K.select": "group",
         "slots.K.topk": 2,
         "slots.K.groupSize": 1,
+        "slots.K.temperature": 1,
         "slots.K.normaliseSelected": false,
         "slots.K.weight": "gated"
       },
@@ -2341,6 +2356,7 @@ textarea.form-control { resize: vertical; font-family: ui-monospace, monospace; 
         "slots.K.topk": 2,
         "slots.K.groupSize": 1,
         "slots.K.sharedGroups": 2,
+        "slots.K.temperature": 1,
         "slots.K.normaliseSelected": false,
         "slots.K.weight": "gated"
       },
@@ -2466,32 +2482,47 @@ textarea.form-control { resize: vertical; font-family: ui-monospace, monospace; 
       "url": "https://arxiv.org/abs/1909.11556"
     },
     {
-      "id": "dca-variant",
-      "name": "DeepCrossAttention · depth-softmax variant",
+      "id": "dca",
+      "name": "DeepCrossAttention · GRN-v3 history",
       "family": "History attention",
       "zoo": [
         "GRNV3HistoryAligned"
       ],
-      "fidelity": "variant",
-      "focus": "H1 + H2 · softmax over history",
-      "scope": "Query-dependent softmax attention over previous state keys and proposal values, without an embedding anchor.",
+      "fidelity": "aligned",
+      "alignmentScope": "component",
+      "focus": "H1 + H2 · featurewise history composition",
+      "scope": "GRN-v3 over the origin and raw residual-function outputs: featurewise learned coefficients plus a ReLU content term, summed without softmax.",
       "omissions": [
-        "The three source GRN-v3 history-composition paths are absent.",
-        "The explicit GCA history fusion is retained; no source-aligned DCA architecture is claimed."
+        "Only the GRN-v3 history component is aligned; DCA's three Q/K/V input paths and complete model remain outside scope.",
+        "The feature coefficient and ReLU content-query banks are deterministic/read-only in the compact explorer and are not trained."
       ],
       "order": 260,
       "settings": {
-        "history.key": "state",
-        "slots.H1.transform.query": "linear",
-        "slots.H1.transform.key": "linear",
-        "slots.H1.transform.value": "linear",
-        "slots.H1.signal": "exp",
-        "slots.H1.weight": "l1",
-        "slots.H2.transform.query": "linear",
-        "slots.H2.transform.key": "linear",
-        "slots.H2.transform.value": "linear",
-        "slots.H2.signal": "exp",
-        "slots.H2.weight": "l1"
+        "model.norm": "none",
+        "history.key": "proposal",
+        "history.value": "proposal",
+        "history.includeOrigin": true,
+        "history.output": "absolute_state",
+        "slots.H1.mask": "full",
+        "slots.H1.propose": "none",
+        "slots.H1.select": "all",
+        "slots.H1.historyMode": "grn",
+        "slots.H1.transform.query": "unused",
+        "slots.H1.transform.key": "unused",
+        "slots.H1.transform.value": "identity",
+        "slots.H1.transform.output": "identity",
+        "slots.H1.signal": "ones",
+        "slots.H1.weight": "sum",
+        "slots.H2.mask": "full",
+        "slots.H2.propose": "none",
+        "slots.H2.select": "all",
+        "slots.H2.historyMode": "grn",
+        "slots.H2.transform.query": "unused",
+        "slots.H2.transform.key": "unused",
+        "slots.H2.transform.value": "identity",
+        "slots.H2.transform.output": "identity",
+        "slots.H2.signal": "ones",
+        "slots.H2.weight": "sum"
       },
       "paperId": "deepcrossattention",
       "paperTitle": "DeepCrossAttention: Supercharging Transformer Residual Connections",
@@ -2500,33 +2531,48 @@ textarea.form-control { resize: vertical; font-family: ui-monospace, monospace; 
       "url": "https://arxiv.org/abs/2502.06785"
     },
     {
-      "id": "attnres-variant",
-      "name": "Attention Residuals · state/proposal variant",
+      "id": "attnres",
+      "name": "Attention Residuals · Full AttnRes depth attention",
       "family": "History attention",
       "zoo": [
         "FullAttnResAligned"
       ],
-      "fidelity": "variant",
-      "focus": "H1 + H2 · joint history attention",
-      "scope": "Softmax over projected [state ;; proposal] keys and values, with an explicit origin record and complete-state output.",
+      "fidelity": "aligned",
+      "alignmentScope": "formula",
+      "focus": "H1 + H2 · learned pseudo-query depth attention",
+      "scope": "Full AttnRes over the origin and raw residual-function outputs: per-consumer learned pseudo-query, RMS-normalized keys with learned gain, unscaled softmax and absolute-state output.",
       "omissions": [
-        "The source uses learned pseudoqueries and absolute outputs; this uses the pre-C/K query and joint state/proposal records.",
-        "The origin is a normal softmax candidate rather than a separate anchor policy. Full/Block AttnRes and source normalization are absent."
+        "The fixed pseudo-query and gain banks follow the source formula and zero/one initialization; they are seeded/read-only in this compact browser preset rather than trained.",
+        "Block AttnRes, pipeline caching, source scale and training are omitted."
       ],
       "order": 270,
       "settings": {
-        "history.key": "state_proposal",
-        "history.value": "state_proposal",
+        "model.norm": "none",
+        "history.key": "proposal",
+        "history.value": "proposal",
         "history.includeOrigin": true,
-        "slots.H1.transform.query": "linear",
-        "slots.H1.transform.key": "linear",
-        "slots.H1.transform.value": "linear",
+        "history.output": "absolute_state",
+        "slots.H1.mask": "full",
+        "slots.H1.propose": "none",
+        "slots.H1.select": "all",
+        "slots.H1.historyMode": "attnres",
+        "slots.H1.transform.query": "identity",
+        "slots.H1.transform.key": "identity",
+        "slots.H1.transform.value": "identity",
+        "slots.H1.transform.output": "identity",
         "slots.H1.signal": "exp",
+        "slots.H1.temperature": 0.5,
         "slots.H1.weight": "l1",
-        "slots.H2.transform.query": "linear",
-        "slots.H2.transform.key": "linear",
-        "slots.H2.transform.value": "linear",
+        "slots.H2.mask": "full",
+        "slots.H2.propose": "none",
+        "slots.H2.select": "all",
+        "slots.H2.historyMode": "attnres",
+        "slots.H2.transform.query": "identity",
+        "slots.H2.transform.key": "identity",
+        "slots.H2.transform.value": "identity",
+        "slots.H2.transform.output": "identity",
         "slots.H2.signal": "exp",
+        "slots.H2.temperature": 0.5,
         "slots.H2.weight": "l1"
       },
       "paperId": "attention-residuals",
@@ -2606,18 +2652,19 @@ textarea.form-control { resize: vertical; font-family: ui-monospace, monospace; 
       "url": null
     },
     {
-      "id": "denseformer-proxy",
-      "name": "DenseFormer · depth-weighted proxy",
+      "id": "denseformer",
+      "name": "DenseFormer · depth-weighted averaging",
       "family": "History coefficients",
       "zoo": [
         "DenseFormerStreamAligned"
       ],
-      "fidelity": "proxy",
+      "fidelity": "aligned",
+      "alignmentScope": "formula",
       "focus": "H1 + H2 · learned input-independent depth coefficients",
       "scope": "Undilated depth weighted averaging over origin and absolute block-output states, using a fixed learned depth table initialized to identity.",
       "omissions": [
         "The DWA coefficient operator follows the source: input-independent, signed, unnormalized depth coefficients; the browser limits its fixed table to 12 depths.",
-        "This toy applies DWA after C/K sublayer updates rather than reproducing complete source Transformer blocks or the trained model.",
+        "The formula consumes the origin plus absolute post-update outputs emitted after each C/K sublayer update, matching the registered GOP history declaration; complete source Transformer block wiring is model scope.",
         "Dilated/sparsified DWA and source training are omitted; custom non-prefix candidate sets are exploratory compositions, not source DWA."
       ],
       "order": 300,
@@ -2626,6 +2673,7 @@ textarea.form-control { resize: vertical; font-family: ui-monospace, monospace; 
         "history.value": "state",
         "history.includeOrigin": true,
         "history.output": "absolute_state",
+        "slots.K.temperature": 1,
         "slots.H1.transform.query": "unused",
         "slots.H1.transform.key": "unused",
         "slots.H1.transform.value": "identity",
@@ -2834,6 +2882,8 @@ textarea.form-control { resize: vertical; font-family: ui-monospace, monospace; 
   function baseSlot() {
     return {
       transform:{query:"identity",key:"identity",key2:"unused",value:"identity",output:"identity"},
+      historyMode:"standard",
+      longformerQKV:false,
       norm:"inherit",normPosition:"pre",normTargets:"query",
       mask:"full",window:1,density:0.65,propose:"none",select:"all",topk:1,threshold:0,
       groupSize:2,sharedGroups:0,normaliseSelected:true,gatedSelection:false,constantIds:"0",
@@ -2971,7 +3021,14 @@ textarea.form-control { resize: vertical; font-family: ui-monospace, monospace; 
       else if(s.decay!=="none"&&s.signal!=="elu") throw Error(slot+": decay is currently supported only for the feature signal");
       if(!(s.topk>=1&&Number.isInteger(s.topk))||!(s.groupSize>=1&&Number.isInteger(s.groupSize))) throw Error("Top-k and groupSize must be positive integers");
       checkOption(s.relativePosition,["none","added"],slot+" relative position");
-      checkOption(s.cache,["none","h2o","snapkv"],slot+" cache policy");
+      checkOption(s.historyMode,["standard","attnres","grn"],slot+" history mode");
+      if(s.historyMode!=="standard"){
+        if(!slot.startsWith("H"))throw Error(slot+": source-specific history modes apply only to H slots");
+        if(m.heads!==1)throw Error(slot+": source-specific history modes require one head");
+      }
+      if(typeof s.longformerQKV!=="boolean")throw Error(slot+": longformerQKV must be a boolean");
+      if(s.longformerQKV&&s.mask!=="longformer")throw Error(slot+": split Longformer QKV requires the longformer mask");
+      checkOption(s.cache,["none","h2o","snapkv","streaming"],slot+" cache policy");
       for(const [key,label] of [["coarseK","coarse top-k"],["features","feature count"],["cacheRecent","cache recent budget"],["cacheCapacity","cache capacity"],["cacheObservation","observation window"],["cachePool","pooling kernel"]])
         if(!Number.isInteger(s[key])||s[key]<1)throw Error(slot+": "+label+" must be a positive integer");
       if(s.features>64)throw Error(slot+": feature count cannot exceed 64");
@@ -2980,6 +3037,7 @@ textarea.form-control { resize: vertical; font-family: ui-monospace, monospace; 
       if(!Number.isInteger(s.maxDistance)||s.maxDistance<0)throw Error(slot+": max distance must be a nonnegative integer");
       if(s.cache==="h2o"&&s.cacheCapacity<s.cacheRecent)throw Error(slot+": cache capacity must cover its recent budget");
       if(s.cache==="snapkv"&&s.cacheCapacity<s.cacheObservation)throw Error(slot+": cache capacity cannot be smaller than the observation window");
+      if(s.cache==="streaming"&&s.cacheCapacity<=s.cacheRecent)throw Error(slot+": streaming cache needs at least one sink beyond its recent budget");
       if(s.cache!=="none"&&s.mask!=="cache")throw Error(slot+": a cache policy requires the cache mask");
       if(s.mask==="persistent_causal"&&!s.persistentEntries&&s.relativePosition==="none")throw Error(slot+": persistent_causal needs persistent entries or relative positions");
       parseIndices(s.prunedGroups,"Pruned group indices");parseIndices(s.globalIds,"Global token indices");
@@ -3190,7 +3248,8 @@ function transform(trace,head,t,candidate,lens='auto'){
  if(source?.persistent&&kind!=='query')return {name,index,count:names.length,progress,mode:'memory',source:target.slice(),target,matrix:[],partial:target.slice(),displayed:target.slice(),geometry:false};
  const relative=trace.config.relativePosition==='added'&&kind!=='query'?(kind==='value'?h.relativeValues?.[candidate]:h.relativeKeys?.[candidate]):null;
  const base=relative?target.map((v,i)=>v-relative[i]):target;
- const matrix=trace.maps[name==='K₂'?'up':name].map(row=>row.slice(head*base.length,(head+1)*base.length));
+ const branch=trace.projectionBranch==='global'?'G':'',mapKey=name==='K₂'?'up':(trace.projectionBranch==='global'&&['Q','K','V'].includes(name)?name+'G':name);
+ const matrix=trace.maps[mapKey].map(row=>row.slice(head*base.length,(head+1)*base.length));
  const mode=p[kind]==='unused'?'unused':p[kind]==='identity'?'identity':'linear';
  const identitySource=raw.slice(head*base.length,(head+1)*base.length);
  const basePartial=mode==='linear'?partialLinear(raw,matrix,progress):mode==='unused'?base.slice():identitySource;
@@ -3294,6 +3353,7 @@ const fmt=x=>Math.abs(x)<1e-10?'0':Math.abs(x)>1e4||Math.abs(x)<.001?x.toExponen
 function inventory(r,head=0){
  const c=r.config,p=c.transform,uses=!["sum","mean","depth"].includes(c.weight),match=uses&&!["ones","toeplitz"].includes(c.signal),q=match||['dot','learned','group'].includes(c.propose),k=match||c.propose==='dot';
  const rows=[['Q','query',q],['K','key',k],['V','value',true],['up','key2',p.key2!=='unused'&&match]].map(([key,branch,needed])=>{return {key,name:key==='up'?'W_K2':'W_'+key,matrix:r.maps[key],active:needed&&p[branch==='key2'?'key':branch]==='linear',reason:!needed?'branch not used':p[branch]};});
+ if(c.longformerQKV)for(const [key,branch,needed] of [['QG','query',q],['KG','key',k],['VG','value',true]])rows.push({key,name:'W_'+key,matrix:r.maps[key],active:needed&&p[branch]==='linear',reason:p[branch]});
  rows.push({key:'O',name:'W_O',matrix:r.maps.O,active:p.output==='linear',reason:p.output});
  if(r.heads[head].routeMatrix)rows.push({key:'route',name:'W_Route · head '+head,matrix:r.heads[head].routeMatrix,active:true,reason:c.propose==='group'?'columns = routed groups':'columns = candidates'});
  if(c.weight==='learned')rows.push({key:'weight',name:'Weight rule [a, b] · head '+head,matrix:[r.heads[head].learnedWeight],active:true,reason:'coefficient = a × signal + b'});
@@ -3313,12 +3373,13 @@ function columns(r,key,head){
 }
 function projection(r,key,index,head){
  const h=r.heads[head],p=r.config.transform,branch=key==='Q'?'query':key==='V'?'value':'key';
+ const mapKey=r.projectionBranch==='global'&&['Q','K','V'].includes(key)?key+'G':key;
  const source=key==='Q'?(r.inputs?.query||r.queryRaw):key==='V'?(r.inputs?.values[index]||r.candidates[index].value):(r.inputs?.keys[index]||r.candidates[index].key),target=key==='Q'?h.query:key==='V'?h.values[index]:key==='up'?h.upKeys[index]:h.keys[index];
  if(r.candidates[index]?.persistent&&key!=='Q')return '<div class="ge-math-block"><strong>'+esc(key==='up'?'K₂':key)+'</strong><div>Direct persistent memory vector '+esc(vec(target))+' — bypasses the token '+esc(key==='V'?'value':'key')+' map and carries zero position terms.</div></div>';
- const dh=h.query.length,choice=key==='up'?p.key2:p[branch],mode=choice==='unused'?'unused':choice,matrix=r.maps[key].map(row=>row.slice(head*dh,(head+1)*dh));
+ const dh=h.query.length,choice=key==='up'?p.key2:p[branch],mode=choice==='unused'?'unused':choice,matrix=r.maps[mapKey].map(row=>row.slice(head*dh,(head+1)*dh));
  const rel=r.config.relativePosition==='added'&&key!=='Q'?(key==='V'?h.relativeValues?.[index]:h.relativeKeys?.[index]):null;
  const base=rel?target.map((v,i)=>v-rel[i]):target;
- return '<div class="ge-math-block"><strong>'+esc(key==='up'?'K₂':key)+'</strong><div>'+esc(vec(source))+(mode==='linear'?' × W_'+esc(key)+'[:, head '+head+']':mode==='unused'?' → unused branch':' × I'+(r.heads.length>1?' → slice head '+head:''))+' = '+esc(vec(base))+(rel?' + relative '+esc(vec(rel))+' = '+esc(vec(target)):'')+'</div>'+(mode==='linear'?table(matrix,base.map((_,j)=>'h'+head+'.f'+j),false,key):'<div class="text-small">'+(mode==='unused'?'No query/key information is consumed from this branch.':'No learned matrix is applied.')+'</div>')+'</div>';
+ return '<div class="ge-math-block"><strong>'+esc(key==='up'?'K₂':key)+'</strong><div>'+esc(vec(source))+(mode==='linear'?' × W_'+esc(mapKey)+'[:, head '+head+']':mode==='unused'?' → unused branch':' × I'+(r.heads.length>1?' → slice head '+head:''))+' = '+esc(vec(base))+(rel?' + relative '+esc(vec(rel))+' = '+esc(vec(target)):'')+'</div>'+(mode==='linear'?table(matrix,base.map((_,j)=>'h'+head+'.f'+j),false,mapKey):'<div class="text-small">'+(mode==='unused'?'No query/key information is consumed from this branch.':'No learned matrix is applied.')+'</div>')+'</div>';
 }
 function breakdown(r,head,index,{messages=true,output=true}={}){
  const h=r.heads[head],c=r.config,items=inventory(r,head),active=items.filter(x=>x.active).map(x=>x.name);
@@ -3342,7 +3403,7 @@ function breakdown(r,head,index,{messages=true,output=true}={}){
 function setSemantics(r){
  const c=r.config,N=r.candidates.length,h=r.heads[0],groups=Math.max(...h.groups)+1;
  return {mask:maskSummary(r),signal:h.usesSignals?'Matching scores use the selected named keys, independently of V payloads.':'Bypassed: '+c.weight+' supplies coefficients without reading Q/K scores.',input:'Candidate set ['+N+', '+r.candidates[0].key.length+'] keys / ['+N+', '+r.candidates[0].value.length+'] values',
- projection:'Shared maps act on every candidate row; the candidate axis is retained.',
+ projection:r.config.longformerQKV?'Query position selects the local or global Q/K/V maps; non-global queries still use local maps when reading global candidates.':'Shared maps act on every candidate row; the candidate axis is retained.',
  proposal:c.propose==='group'?'Query proposes over '+(groups-c.sharedGroups)+' routed groups; '+c.sharedGroups+' shared groups bypass routing.'+(c.prunedGroups?' Pruned groups ['+c.prunedGroups+'] are excluded.':''):c.propose==='learned'?'Query × W_Route produces '+N+' set-indexed routing logits.':c.propose==='dot'?'Query is compared with all available keys for proposal.':c.propose==='constant'?'Fixed set membership supplies proposal data.':c.propose==='block'?'Query compares with complete past block mean keys; the current block is mandatory inside the top-'+c.topk+' block budget.':c.propose==='page'?'Query ranks visible pages by max(q·min page key, q·max page key); top '+c.topk+' pages are kept.':c.propose==='hierarchical'?'Coarse group centroids are ranked first (top '+c.coarseK+'), then candidate keys inside those groups are ranked top-'+c.topk+'.':c.propose==='product_key'?'Query halves address two seeded product-key codebooks; the top-'+c.topk+' pairs form the routing shortlist.':c.propose==='peer'?'A learned router query network addresses two product-key codebooks; top-'+c.topk+' singleton experts are selected.':'No learned proposal; availability passes through.',
  select:c.select==='group'?'Keep complete top-'+c.topk+' eligible groups; retain routing evidence for Weight.':c.select==='block'?'Keep the current block and top-'+c.topk+' eligible past blocks; entries stay whole.':c.select==='page'?'Keep the top-'+c.topk+' visible pages as whole candidate pages.':c.select==='hierarchical'?'Keep top-'+c.topk+' candidates inside the coarse top-'+c.coarseK+' groups.':c.select==='topk'?'Top-'+c.topk+' is a decision over the available set.':c.select==='threshold'?'Keep available entries above the threshold.':'Keep every available candidate.',
  weight:c.weight==='depth'?'Read row '+(N-1)+' of the fixed learned depth table; coefficients are input-independent, signed and unnormalized.':['product_key','peer'].includes(c.propose)?'Router scores are softmax-normalized over selected entries and multiplied by '+c.weight+' content coefficients.':['l1','workspace','mean'].includes(c.weight)?c.weight+' uses the selected set jointly.':'Coefficient '+c.weight+' is applied on selected entries.',
@@ -3359,7 +3420,7 @@ function maskRule(r){
   bigbird:'BigBird block-local (±1) ∪ global blocks ∪ '+c.randomBlocks+' seeded random block(s), block size '+c.groupSize+', global tokens ['+c.globalIds+']',
   not_pruned:'group index not in pruned groups ['+(c.prunedGroups||'none')+']',
   persistent_causal:'persistent memory entry OR candidate position ≤ query position',
-  cache:c.cache==='none'?'candidate position ≤ query position':(r.cache&&r.cache.retained===null?'candidate position ≤ query position (isolated read: no cache history)':c.cache==='h2o'?'candidate position ≤ query position AND retained by H2O cache (recent '+c.cacheRecent+', capacity '+c.cacheCapacity+')':'candidate position ≤ query position AND retained by SnapKV cache (observation '+c.cacheObservation+', capacity '+c.cacheCapacity+', pool '+c.cachePool+')')};
+  cache:c.cache==='none'?'candidate position ≤ query position':(r.cache&&r.cache.retained===null?'candidate position ≤ query position (isolated read: no cache history)':c.cache==='h2o'?'candidate position ≤ query position AND retained by this head’s H2O cache (recent '+c.cacheRecent+', capacity '+c.cacheCapacity+')':c.cache==='snapkv'?'candidate position ≤ query position AND retained by this head’s SnapKV cache (observation '+c.cacheObservation+', capacity '+c.cacheCapacity+', pool '+c.cachePool+')':'candidate position ≤ query position AND retained by the StreamingLLM sink + recent cache ('+r.cache.sinks+' sink, '+r.cache.recent+' recent)')};
  return rules[c.mask]||'custom availability predicate';
 }
 function maskSummary(r,head=0){return 'Mask '+r.config.mask+' · '+maskRule(r)+' · query position '+r.position+' · '+r.heads[head].allowed.filter(Boolean).length+'/'+r.candidates.length+' allowed';}
@@ -3385,10 +3446,13 @@ function describe(r,head,stage,progress){
   if(r.config.relativePosition==='added')lines.push('Token K rows add shared relative key embeddings and token V rows add shared relative value embeddings indexed by clamped query−candidate lag; persistent memory rows bypass maps and carry zero position terms.');
   const persistentCount=r.candidates.filter(candidate=>candidate.persistent).length;
   if(persistentCount)lines.push(persistentCount+' persistent memory entries are appended as always-visible projected K/V rows.');
+  if(r.config.longformerQKV)lines.push('Longformer query branch: '+r.projectionBranch+'. Global-query rows use the separate global Q/K/V maps for every candidate; nonglobal-query rows use local maps, including when the candidate is a global token.');
+  if(r.historyMode==='attnres')lines.push('Full AttnRes uses consumer row '+r.historyRow+': a learned pseudo-query scores RMS-normalized keys multiplied by learned gains, with raw history values and unscaled softmax.');
+  if(r.historyMode==='grn')lines.push('GRN-v3 multiplies each history value featurewise by learned coefficient + ReLU(content query dot value), then sums without softmax.');
   return {title:'Transform · representation contract',lines};
  }
  if(step===1){const lines=[F.maskRule(r),'Candidate positions '+vec(r.candidates.map(x=>x.persistent?-1:x.position))+(r.candidates.some(x=>x.persistent)?' (−1 marks persistent memory rows with zero position terms)':'')+'; query position '+r.position+'.','Mask '+h.allowed.map(v=>v?'1':'×').join('  ')+'. Blocked entries cannot contribute, even if their raw projections exist.'];
-  if(r.cache){const cache=r.cache;lines.push('Cache policy '+cache.policy+' · capacity '+cache.capacity+(cache.policy==='h2o'?' · recent '+cache.recent:cache.policy==='snapkv'?' · observation window '+cache.observationWindow:'')+'. '+(cache.retained!==null?'Retained positions at this query: '+vec(cache.retained)+' · evicted: '+vec(cache.evicted)+'.':'Cache lifecycle needs a sequence; this isolated read keeps the causal prefix.'));}
+  if(r.cache){const cache=r.cache;lines.push('Cache policy '+cache.policy+' · capacity '+cache.capacity+(cache.policy==='h2o'?' · recent '+cache.recent:cache.policy==='streaming'?' · sinks '+cache.sinks+' · recent '+cache.recent:cache.policy==='snapkv'?' · observation window '+cache.observationWindow:'')+'. '+(cache.retainedByHead?'Per-head retained positions at this query: '+cache.retainedByHead.map(vec).join(' · ')+'.':(cache.retained!==null?'Retained positions at this query: '+vec(cache.retained)+' · evicted: '+vec(cache.evicted)+'.':'Cache lifecycle needs a sequence; this isolated read keeps the causal prefix.')));}
   if(r.config.mask==='not_pruned')lines.push('Pruned group indices: '+r.config.prunedGroups+'; remaining entries stay available as whole groups.');
   return {title:'Mask · availability predicate',lines};
  }
@@ -3830,7 +3894,8 @@ function evaluate(source,config,parameterSets={}){
  try{
   // Validate the pipeline independently of model wiring. The source widths and
   // candidate-group population are checked by read against the frozen inputs.
-  const check=E.defaults();check.model.d=source.run.config.model.d;check.model.heads=source.run.config.model.heads;check.slots.K=E.clone(config);E.validate(check);
+  const check=E.defaults();check.model.d=source.run.config.model.d;check.model.heads=source.run.config.model.heads;
+  const validationSlot=config.historyMode&&config.historyMode!=='standard'?'H1':'K';check.slots[validationSlot]=E.clone(config);E.validate(check);
   const reads=source.reads.map(r=>E.read(r.queryRaw,r.candidates,config,{...r.context,slot:r.slot,layer:r.layer},Object.hasOwn(parameterSets,r.context.label)?parameterSets[r.context.label]:{}));
   return {...source,reads,event:{...source.event,reads:source.event.reads.map((rows,i)=>i===source.batch?reads:rows)},ready:true};
  }catch(e){return {ready:false,reason:e.message};}
@@ -4042,15 +4107,17 @@ function stageFields(){
    ['V transform','transform.value',['linear','identity']],
    ['Relative token positions','relativePosition',['none','added'],[c.relativePosition==='added','Adds shared relative key/value embeddings to token rows; persistent memory rows carry zero position terms.']],
    ['Max relative distance','maxDistance',null,[c.relativePosition==='added','Clamped lag table bound for visible token rows.']],
+   ['History composition mode','historyMode',['standard','attnres','grn'],[true,'Source-specific H modes: Full AttnRes normalized depth attention or GRN-v3 featurewise history coefficients.']],
    ['Persistent memory entries','persistentEntries',null,[c.persistentEntries>0,'Always-visible projected memory entries appended to this read.']]],
   [['Availability','mask',E.supported.mask],
+   ['Split Longformer local/global QKV','longformerQKV','check',[c.mask==='longformer','Use separate Q/K/V maps for global-query rows; local queries use local maps for all candidates.']],
    ['Window distance','window',null,[c.mask.includes('window')||c.mask==='longformer','Applies to window-based availability.']],
    ['Keep probability','density',null,[c.mask.includes('random'),'Applies to random availability.']],
    ['BigBird global token indices','globalIds',null,[c.mask==='bigbird','Comma-separated zero-based global token positions.']],
    ['BigBird random blocks','randomBlocks',null,[c.mask==='bigbird','Seeded random blocks chosen per query block.']],
-   ['Cache policy','cache',['none','h2o','snapkv'],[c.cache!=='none','Retains a causal cache across queries; requires the cache mask.']],
-   ['Cache recent entries','cacheRecent',null,[c.cache==='h2o','H2O recent budget K; capacity is shown separately.']],
-   ['Cache capacity','cacheCapacity',null,[c.cache!=='none','Maximum retained entries shared across heads.']],
+   ['Cache policy','cache',['none','h2o','snapkv','streaming'],[c.cache!=='none','Retains a causal cache across queries; requires the cache mask.']],
+   ['Cache recent entries','cacheRecent',null,[['h2o','streaming'].includes(c.cache),'H2O recent budget K or StreamingLLM recent-token budget; capacity is shown separately.']],
+   ['Cache capacity','cacheCapacity',null,[c.cache!=='none','Maximum retained entries per head; StreamingLLM reserves the excess over recent entries as sink slots.']],
    ['Observation window','cacheObservation',null,[c.cache==='snapkv','Number of recent queries voting over prefix positions.']],
    ['Pooling kernel','cachePool',null,[c.cache==='snapkv','Zero-padded average-pooling kernel over prefix votes.']]],
   [['Proposal','propose',E.supported.propose],
@@ -4364,5 +4431,7 @@ render();
   start();
 })();
 </script>
+</body>
+</html>
 </body>
 </html>
