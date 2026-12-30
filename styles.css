@@ -14,8 +14,8 @@
   --sage: #dce5d6;
   --sage-light: #edf0e8;
   --white: #fffef9;
-  --font-sans: "Avenir Next", "Helvetica Neue", Helvetica, Arial, sans-serif;
-  --font-serif: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
+  --font-sans: "Avenir Next", "Helvetica Neue", Helvetica, Arial, "PingFang SC", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif;
+  --font-serif: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Palatino, Georgia, "Songti SC", "Noto Serif CJK SC", "SimSun", serif;
   --font-mono: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
   --shell: 1280px;
   --header-height: 82px;
@@ -2105,6 +2105,52 @@ svg {
 
 /* Writing */
 
+.writing-hero-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.language-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.language-switch a,
+.language-switch [aria-current="page"] {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 4px 9px;
+  border: 1px solid var(--line);
+}
+
+.language-switch a {
+  color: var(--muted);
+  transition: border-color 180ms ease, color 180ms ease, background-color 180ms ease;
+}
+
+.language-switch a:hover,
+.language-switch a:focus-visible {
+  border-color: var(--accent);
+  background: var(--white);
+  color: var(--accent);
+}
+
+.language-switch [aria-current="page"] {
+  border-color: var(--line-strong);
+  background: var(--white);
+  color: var(--ink);
+  font-weight: 600;
+}
+
 .writing-title {
   max-width: 980px;
   font-size: clamp(50px, 6.5vw, 88px);
@@ -2135,6 +2181,23 @@ svg {
 
 .writing-article h2 {
   text-wrap: balance;
+}
+
+html[lang="zh-CN"] .writing-title {
+  max-width: 920px;
+  letter-spacing: -0.035em;
+  line-height: 1.15;
+}
+
+html[lang="zh-CN"] .writing-article h2 {
+  letter-spacing: -0.025em;
+  line-height: 1.35;
+}
+
+html[lang="zh-CN"] .writing-article p,
+html[lang="zh-CN"] .writing-article ul,
+html[lang="zh-CN"] .writing-article ol {
+  line-height: 1.9;
 }
 
 .writing-article code {
@@ -2435,6 +2498,10 @@ svg {
 
   .writing-title {
     font-size: clamp(42px, 12vw, 60px);
+  }
+
+  html[lang="zh-CN"] .writing-title {
+    font-size: clamp(40px, 11vw, 56px);
   }
 
   .writing-equation {
