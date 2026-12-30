@@ -2103,6 +2103,157 @@ svg {
   font-size: 18px;
 }
 
+/* Writing */
+
+.writing-title {
+  max-width: 980px;
+  font-size: clamp(50px, 6.5vw, 88px);
+  letter-spacing: -0.055em;
+  line-height: 1.02;
+  text-wrap: balance;
+}
+
+.writing-list {
+  margin-top: 40px;
+}
+
+.writing-figure-shell {
+  padding-top: 32px;
+}
+
+.writing-figure {
+  margin-top: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+.writing-figure figcaption {
+  margin-top: 0;
+  padding: 14px 18px 16px;
+  border-top: 1px solid var(--line);
+}
+
+.writing-article h2 {
+  text-wrap: balance;
+}
+
+.writing-article code {
+  padding: 0.12em 0.36em;
+  border: 1px solid var(--line);
+  background: var(--white);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 0.86em;
+  overflow-wrap: anywhere;
+}
+
+.math-inline,
+.writing-equation {
+  font-family: var(--font-serif);
+}
+
+.math-inline {
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.math-inline var,
+.writing-equation var {
+  font-style: italic;
+}
+
+.writing-equation {
+  margin-top: 26px;
+  padding: 24px 22px;
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  background: var(--white);
+}
+
+.equation-line {
+  display: flex;
+  align-items: baseline;
+  gap: 0.48em;
+  width: max-content;
+  min-width: 100%;
+  color: var(--ink);
+  font-size: clamp(19px, 2.2vw, 26px);
+  line-height: 1.5;
+}
+
+.equation-line sup,
+.equation-line sub {
+  font-size: 0.66em;
+  line-height: 0;
+}
+
+.equation-operator {
+  padding-inline: 0.24em;
+}
+
+.writing-table-wrap {
+  margin-top: 26px;
+  overflow-x: auto;
+  border: 1px solid var(--line-strong);
+  background: var(--white);
+  scrollbar-color: var(--line-strong) transparent;
+}
+
+.writing-table-wrap:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+.writing-table {
+  width: 100%;
+  min-width: 620px;
+  border-collapse: collapse;
+  font-size: 14px;
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+}
+
+.writing-table caption {
+  padding: 18px 18px 12px;
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.07em;
+  text-align: left;
+  text-transform: uppercase;
+}
+
+.writing-table th,
+.writing-table td {
+  padding: 13px 16px;
+  border-top: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+
+.writing-table thead th {
+  background: var(--paper);
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.writing-table tbody th {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.writing-table tbody td {
+  color: var(--ink-soft);
+}
+
+.writing-table tbody tr:nth-child(even) {
+  background: rgba(232, 227, 216, 0.28);
+}
+
 @media (max-width: 720px) {
   .project-pipeline .pipeline {
     grid-template-columns: 1fr;
@@ -2282,6 +2433,23 @@ svg {
     font-size: clamp(54px, 15vw, 82px);
   }
 
+  .writing-title {
+    font-size: clamp(42px, 12vw, 60px);
+  }
+
+  .writing-equation {
+    padding: 20px 18px;
+  }
+
+  .writing-table {
+    font-size: 13px;
+  }
+
+  .writing-table th,
+  .writing-table td {
+    padding: 12px 14px;
+  }
+
 }
 
 @media (max-width: 480px) {
@@ -2301,5 +2469,10 @@ svg {
   .project-body ul,
   .project-body ol {
     font-size: 15px;
+  }
+
+  .writing-title {
+    font-size: clamp(38px, 11vw, 50px);
+    line-height: 1.06;
   }
 }
