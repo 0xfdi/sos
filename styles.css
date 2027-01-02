@@ -209,6 +209,15 @@ svg {
   transform-origin: left;
 }
 
+.site-nav a[aria-current="page"] {
+  color: var(--ink);
+}
+
+.site-nav a[aria-current="page"]::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
 .header-domain {
   justify-self: end;
   display: flex;
