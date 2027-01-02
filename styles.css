@@ -402,6 +402,175 @@ svg {
   box-shadow: 0 0 0 4px rgba(242, 160, 130, 0.09);
 }
 
+/* Home hero, right column: Recent Projects. */
+.recent-work {
+  min-width: 0;
+}
+
+.recent-work .section-kicker {
+  margin-bottom: 12px;
+  color: var(--accent);
+}
+
+.recent-work h2 {
+  font-size: clamp(30px, 2.8vw, 40px);
+  letter-spacing: -0.05em;
+  line-height: 1.1;
+}
+
+.work-list {
+  margin: 24px 0 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--line-strong);
+}
+
+.work-item {
+  padding: 15px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.work-item h3 {
+  font-size: clamp(21px, 1.9vw, 26px);
+  letter-spacing: -0.04em;
+  line-height: 1.15;
+}
+
+.work-item p {
+  margin-top: 3px;
+  color: var(--ink-soft);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.work-note {
+  margin-top: 14px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+/* Research Landscape: six domains, the same set and order as on the Perspective page. */
+.landscape-section {
+  border-top: 1px solid var(--line);
+  background: var(--paper-bright);
+}
+
+.landscape {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--line-strong);
+}
+
+.landscape-row {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 0.9fr) minmax(0, 1.1fr) 58px;
+  grid-template-areas: "index name projects glyph";
+  align-items: center;
+  column-gap: 20px;
+  padding: 20px 10px;
+  border-bottom: 1px solid var(--line);
+  transition: background 180ms ease;
+}
+
+.landscape-row:hover {
+  background: var(--white);
+}
+
+.landscape-index {
+  grid-area: index;
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+}
+
+.landscape-row h3 {
+  grid-area: name;
+  font-size: clamp(24px, 2.4vw, 32px);
+  letter-spacing: -0.045em;
+  line-height: 1.1;
+}
+
+.landscape-row h3 a {
+  transition: color 180ms ease;
+}
+
+.landscape-row h3 a:hover,
+.landscape-row h3 a:focus-visible {
+  color: var(--accent);
+}
+
+.landscape-projects {
+  grid-area: projects;
+  color: var(--ink-soft);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.landscape-projects sup {
+  font-size: 10px;
+  line-height: 0;
+}
+
+.landscape-projects a {
+  border-bottom: 1px solid var(--line-strong);
+  transition: border-color 180ms ease, color 180ms ease;
+}
+
+.landscape-projects a:hover,
+.landscape-projects a:focus-visible {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.landscape-row .domain-glyph {
+  grid-area: glyph;
+  justify-self: end;
+  width: 46px;
+  height: 40px;
+}
+
+.landscape-foot {
+  display: grid;
+  gap: 14px;
+  max-width: 900px;
+  margin-top: 34px;
+}
+
+.landscape-caption {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.landscape-caption a {
+  border-bottom: 1px solid var(--line-strong);
+  color: var(--ink-soft);
+  transition: border-color 180ms ease, color 180ms ease;
+}
+
+.landscape-caption a:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.landscape-close {
+  color: var(--ink);
+  font-family: var(--font-serif);
+  font-size: clamp(19px, 1.9vw, 24px);
+  font-style: italic;
+  line-height: 1.4;
+}
+
+.landscape-cta {
+  margin-top: 12px;
+}
+
+/* Structural view: the figure beside the Perspective page hero.
+   Restored unchanged from the home page of 2027-01-01 and earlier. */
 .structure-canvas {
   position: relative;
   aspect-ratio: 1.06;
@@ -1215,8 +1384,8 @@ svg {
 }
 
 .domain-footnote {
+  color: var(--ink-soft);
   margin-top: 22px;
-  color: var(--muted);
   font-size: 12px;
   line-height: 1.7;
 }
@@ -1288,6 +1457,132 @@ svg {
 .question-link:hover {
   border-color: var(--white);
   color: var(--white);
+}
+
+/* The core problem and the two orders of scaling used to share one section. */
+.orders {
+  padding-top: 0;
+}
+
+/* The Research Perspective */
+.teaser {
+  border-top: 1px solid var(--line);
+}
+
+.teaser .intro-copy {
+  max-width: 560px;
+}
+
+.teaser .section-intro {
+  margin-bottom: 0;
+}
+
+.teaser-cta {
+  margin-top: 44px;
+}
+
+/* Perspective page */
+.perspective-hero .hero-grid {
+  min-height: 0;
+  padding-block: 0;
+}
+
+.framework-page main > section {
+  scroll-margin-top: var(--header-height);
+}
+
+.perspective-toc {
+  padding-block: 26px 4px;
+}
+
+.perspective-toc ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 22px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.perspective-toc a {
+  border-bottom: 1px solid transparent;
+  color: var(--ink-soft);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  transition: border-color 180ms ease, color 180ms ease;
+}
+
+.perspective-toc a:hover,
+.perspective-toc a:focus-visible {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.landscape-closing {
+  max-width: 900px;
+  margin-top: 26px;
+  color: var(--ink-soft);
+  font-family: var(--font-serif);
+  font-size: clamp(19px, 1.9vw, 24px);
+  font-style: italic;
+  line-height: 1.45;
+}
+
+/* The structural framework: one North Star above three connected capabilities. */
+.framework-north-star {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 14px;
+  padding: 26px 28px;
+  background: var(--ink);
+  color: var(--white);
+}
+
+.framework-north-star .layer-type {
+  color: rgba(255, 254, 249, 0.48);
+}
+
+.framework-north-star .layer-copy > p:last-child {
+  color: var(--sage);
+}
+
+.framework-north-star .layer-mark {
+  color: var(--accent-light);
+}
+
+.framework-loop {
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.framework-loop .loop-symbol {
+  margin-right: 8px;
+}
+
+@media (max-width: 720px) {
+  .landscape-row {
+    grid-template-columns: 30px minmax(0, 1fr) 44px;
+    grid-template-areas:
+      "index name glyph"
+      "index projects glyph";
+    row-gap: 4px;
+    column-gap: 12px;
+    padding: 16px 4px;
+  }
+
+  .landscape-row .domain-glyph {
+    width: 40px;
+    height: 34px;
+  }
+
 }
 
 /* Footer */
